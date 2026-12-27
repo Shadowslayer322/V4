@@ -1,4 +1,4 @@
-"""Copy only OCR weights from an existing install, or explicitly download verified weights."""
+"""Copy or download and verify all ONNX models (OCR, text mask, and Koharu layout)."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -34,7 +34,8 @@ def main():
         elif args.descargar:
             part = target.with_suffix(target.suffix + '.part')
             print(f"Descargando {target.name}...")
-            with urllib.request.urlopen(model['url'], timeout=60) as response, part.open('wb') as out:
+            request = urllib.request.Request(model['url'], headers={'User-Agent': 'TRADUTOTAL/1.0'})
+            with urllib.request.urlopen(request, timeout=300) as response, part.open('wb') as out:
                 shutil.copyfileobj(response, out)
             if not valid(part, model):
                 raise RuntimeError(f'El tamaño o SHA-256 no coincide: {part.name}')
@@ -44,8 +45,8 @@ def main():
             continue
         print(f'Verificado: {target.name}')
     if missing:
-        raise SystemExit('Faltan: ' + ', '.join(missing) + '. Indica --origen o usa --descargar.')
-    print('Todos los modelos de OCR están listos.')
+        raise SystemExit('Faltan: ' + ', '.join(missing) + '. Ejecuta: python preparar_modelos.py --descargar')
+    print('Todos los modelos (OCR, máscara de texto y Koharu) están listos.')
 
 
 if __name__ == '__main__':

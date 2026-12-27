@@ -114,7 +114,7 @@ class Engine:
         if name not in self.sessions:
             path = self.models / name
             if not path.is_file():
-                raise FileNotFoundError(f'Falta el modelo {path}. Ejecuta python preparar_modelos.py.')
+                raise FileNotFoundError(f'Falta el modelo {path}. Ejecuta: python preparar_modelos.py --descargar')
             threads = min(6, max(1, (os.cpu_count() or 2) // 2))
             self.sessions[name] = create_ort_session(path, intra_threads=threads, enable_arena=True)
         return self.sessions[name]

@@ -20,7 +20,7 @@ def layout_model():
     import hashlib
     from koharu_layout import Koharu
     if not KOHARU_PATH.is_file():
-        raise RuntimeError('Falta Koharu Layout HighRes. Ejecuta instalar_ballons.ps1.')
+        raise RuntimeError('Falta Koharu Layout HighRes en models/koharu-layout-highres.onnx. Ejecuta: python preparar_modelos.py --descargar')
     if hashlib.sha256(KOHARU_PATH.read_bytes()).hexdigest() != KOHARU_SHA256:
         raise RuntimeError('El modelo Koharu no coincide con la version validada.')
     return Koharu(KOHARU_PATH, .50)

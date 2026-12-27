@@ -34,5 +34,11 @@
     "bytes": 4826518,
     "sha256": "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d",
     "url": "https://r2.capichan.com/capishot/models/ocr-lines-v5-mobile.onnx"
+  },
+  {
+    "file": "koharu-layout-highres.onnx",
+    "bytes": 174648069,
+    "sha256": "b2f8807dfd00adc82233f4456e79a32fdc32d658ddb2a7a0182c523c638e52ea",
+    "url": "https://huggingface.co/erdeneetemp/koharu-layout-highres-onnx/resolve/main/model.onnx"
   }
 ]
