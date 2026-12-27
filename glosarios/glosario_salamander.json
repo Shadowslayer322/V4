@@ -1,0 +1,123 @@
+{
+  "serie": "Salamander",
+  "titulo_es": "Salamander",
+  "config_tipografia": "config_salamander.json",
+  "idioma_raw": "en",
+  "formato_texto": "oracion",
+  "regla_formato_texto": "SIEMPRE usar formato oración en todas las traducciones (solo mayúscula inicial al comenzar oración y en nombres propios; prohibido escribir los globos todo en mayúsculas). Excepciones solo si un cartel/ficha visual lo exige.",
+  "formato_capitulos": {
+    "regular": "Capítulo {num}: ..."
+  },
+  "reglas_limpieza_aprendidas_de_psd": {
+    "no_tocar_sfx": true,
+    "descripcion_sfx": "NO tocar, limpiar ni traducir ningún SFX (ni SFX flotantes ni SFX dentro de burbujas pequeñas como BEAM, SNIFF, CRUMPLE, TAP, STAGGER, THUD, ALONE, FWISH, FLAP FLAP, THUMP, HMPH HMPH, FSSSH, SNAP, CRACK, KRAK, LICK, WHAAAM); dejarlos tal cual están en la RAW.",
+    "no_editar_no_traducible_fuera_de_globos": "NO editar ni limpiar texto no traducible fuera de globos de diálogo: nombres propios, interfaz RPG universal, logos/tarjetas dibujadas o palabras idénticas (Salamander, Manda LV 16, FANS, Sakura Shiranaga, Sara Kushinagara, Dorie Channel, Oshimii Channel).",
+    "limpiar_creditos": "Sí limpiar créditos de traducción en márgenes blancos (ej. 'TRANSLATED BY EC INNOVATIONS') como bloque de solo limpieza con texto_es=''.",
+    "marcas_agua": "No aplicar limpiar_marcas_agua (incluir_marcas_agua=False).",
+    "roi_texto_generoso": "Definir roi_texto independiente de bbox_typeo con margen +12..18px alrededor de TODAS las letras (incluyendo puntos finales como 'Au-...' y líneas superiores/inferiores).",
+    "globos_estrechos_borde": "En globos angostos donde letras rocen el trazo negro a <6px, usar regiones_texto para que la erosión de borde no omita caracteres.",
+    "rect_globo_inset": "En cajas rectangulares o márgenes bajo líneas de viñeta, meter rect_globo 4–6px por dentro de la línea negra del borde y dar +10px de margen inferior para descendentes.",
+    "exclude_rects_quirurgicos": "Al excluir dibujo/chibis con exclude_rects, nunca solapar ninguna letra del texto a limpiar.",
+    "flashbacks_microscopicos": "Omitir texto microscópico incrustado sobre tramas en flashbacks secundarios (como p06 #9) si la limpieza degrada el dibujo.",
+    "contornos_globos": "Usar SIEMPRE seed_globo para globos cerrados blancos/negros para que motor_lienzos.py ciña el contorno real; usar poligono_globo_manual solo cuando un borde esté abierto y haya fuga.",
+    "texto_halo_blanco_sobre_trama": "Textos flotantes con halo blanco sobre trama gris/screentone, líneas cinéticas o cabello (como p14 #1–#5 y p18 #6) NO son globos blancos: usar SIEMPRE fondo_globo='sin_globo' con poligono_manual ceñido para que ejecute Relleno Generativo y lleve bordeado/resplandor blanco (panico_flotante con outer_glow_px=5, outer_glow_spread=100; o outer_glow_px=5, outer_glow_spread=100 en el bloque si es impacto sobre arte).",
+    "no_tocar_reacciones_mini_mm": "No limpiar ni traducir burbujitas mínimas de reacción fonética universal como 'MM.' (p17).",
+    "dk_display_compresion_horizontal": "DKDisplayPatrol-Regular (impacto, enfasis, terror_2) lleva SIEMPRE horizontal_scale_pct=75 (comprimido a los costados una cuarta parte del tamaño original).",
+    "fuentes_y_tamanos_aprendidos": "Nombres de ataques/técnicas sobre arte usan tipo_globo='ataque' (DKCinnabarBrush, 130pt, escala horizontal 62%, contorno blanco 4px); llamados en shock como 'Sara-senpai...' usan grito (CCAbsolutelyFabulous, 96pt); globos temblorosos de nervios/alivio como 'Y-ya veo...' usan verguenza (KomikaBoo, 42pt); pensamientos/reacciones flotantes de pánico sobre trama usan panico_flotante (CCAstroCityInt-Italic, 36pt, OuterGlow blanco 5px / spread 100%).",
+    "rotulos_diagrama_bilingues": "En diagramas narrativos, sustituye el bloque original japonés e inglés por un rótulo español único. Ajusta cada máscara al texto y separa la trama y los contornos de figuras. En el cap. 15 p. 02 se usaron Estudiante y Especialidad.",
+    "titulares_periodico": "En la p. 12 del cap. 15 se integró el titular principal en la banda vertical del periódico y se retiraron las dos notas del margen. Reconstruye la banda si cruza trama o arte. Conserva nombres, VS, fotografía y texto microscópico que solo da textura. El aviso sobre negro verificado usa relleno negro y texto blanco girado con la columna.",
+    "ficha_personaje_completa": "Cuando traduzcas el cargo de una ficha, recompón cargo y nombre juntos en un cuadro editable en la tipografía de la ficha. Conserva la grafía del nombre."
+  },
+  "personajes": {
+    "Manda Miyahira (満田 宮平)": {
+      "nombre_completo": "Manda Miyahira",
+      "como_la_llama_ryuga": "Manda",
+      "como_la_llama_sara": "Manda-san",
+      "como_la_llama_haru": "Miyahira",
+      "notas_habla": "Amiga de la infancia de Ryuga; tutea a Ryuga ('tú')."
+    },
+    "Ryuga (竜牙)": {
+      "nombre_completo": "Ryuga Todoroki",
+      "como_lo_llama_sara": "Ryuga-kun",
+      "notas_habla": "Protagonista transferido ('Campeón Ermitaño'); tutea a Manda y a Sara-senpai ('tú')."
+    },
+    "Sara Kushinagara (櫛長 沙良)": {
+      "nombre_completo": "Sara Kushinagara",
+      "como_la_llama_ryuga": "Sara-senpai",
+      "anagrama": "Sakura Shiranaga -> Sara Kushinagara (mantener nombres originales intactos para conservar el anagrama).",
+      "notas_habla": "Chico de lentes y pelo alborotado, presidente del consejo estudiantil (MASCULINO: referirse a él como 'el discreto presidente del consejo estudiantil', 'este tipo', 'un estudiante'). Llama 'Manda-san' a Manda y 'Ryuga-kun' a Ryuga; tutea a Ryuga ('tú')."
+    },
+    "Haru Shura (朱羅 晴)": {
+      "nombre_completo": "Haru Shura",
+      "rol": "Profesor de lengua japonesa en la Academia Hanawasakuragi.",
+      "notas_habla": "Llama 'Miyahira' a Manda y la tutea ('tú'). En TODOS sus diálogos usar tipo_globo='impacto' (DKDisplayPatrol-Regular, interlineado 80%)."
+    },
+    "Mary Kabeni": {
+      "nombre_completo": "Mary Kabeni",
+      "rol": "Presidenta del club de periodismo."
+    }
+  },
+  "terminos_fijos": {
+    "Save Point": "Punto de guardado",
+    "Estrangement Cherry Tree": "Cerezo del Distanciamiento",
+    "Hermit Champion": "Campeón Ermitaño",
+    "Oshidori Channel": "Canal Oshidori",
+    "Seven Wonders": "Siete Maravillas",
+    "Hanawasakuragi Academy": "Academia Hanawasakuragi",
+    "gals": "gyarus",
+    "reverse power spot": "punto espiritual inverso",
+    "Heartbreak Impact": "Impacto Rompecorazones",
+    "Love Deflection": "Desvío de Amor",
+    "Heartbreak Counter": "Contraataque Rompecorazones",
+    "Student Council President": "presidente del consejo estudiantil",
+    "Revenge Match": "revancha",
+    "Educational Coercion": "coerción educativa",
+    "Public Match": "combate público",
+    "Newspaper Club President": "presidenta del club de periodismo",
+    "Mary Kabeni": "Mary Kabeni",
+    "Student": "estudiante",
+    "Area of Expertise": "especialidad"
+  },
+  "guia_seleccion_globos_y_tipografia": {
+    "globo_oval_normal": "normal / pensamiento -> MeanwhileCC (40–42 px a 1440 px, interlineado 105 %). Usa grito_soft para réplicas sobresaltadas.",
+    "globo_dentado_picos": "grito -> CCAbsolutelyFabulous (96pt, interlineado 91%). Globos con picos, bordes serrados, gritos tensos/desesperados y llamados en shock (ej. 'Sara-senpai...').",
+    "globo_tembloroso_ondulado": "verguenza -> KomikaBoo (42pt, interlineado 95%). Globos temblorosos/ondulados de shock, nervios, alivio (ej. 'Y-ya veo...') o incredulidad.",
+    "revelacion_intensa_y_haru_shura": "impacto / enfasis / terror_2 -> DKDisplayPatrol-Regular (96pt, interlineado 80%, horizontal_scale_pct=75). Revelaciones de peso, globos de impacto grueso y TODOS los diálogos de Haru Shura.",
+    "aparte_manuscrito_pequeno": "nerviosismo_soft / llamada -> NeetsHandRegular (32pt, interlineado 95%). Comentarios pequeños rápidos, susurros o texto manuscrito aparte.",
+    "dialogo_flotante_shock": "fuera_de_globo -> CCAstroCityInt-BoldItalic (44pt, interlineado 105%, contorno blanco 4px). Diálogo flotante sobre líneas cinéticas o fondo oscuro.",
+    "panico_flotante_trama": "panico_flotante -> CCAstroCityInt-Italic (36pt, interlineado 105%, OuterGlow blanco 5px / spread 100%). Pensamientos/reacciones de pánico flotantes con halo blanco sobre trama o líneas cinéticas.",
+    "tecnica_o_ataque_sobre_arte": "ataque -> DKCinnabarBrush (130pt, interlineado 92%, horizontal_scale_pct=62, contorno blanco 4px). Nombres de ataques/técnicas grandes sobre arte (ej. 'Impacto Rompecorazones').",
+    "reaccion_comica_gigante": "grito_nervioso / sol -> BadaBoomProBB (96pt, interlineado 95%, contorno 4px). Reacciones cómicas gigantes en globo o panel.",
+    "ataque_caligrafia_gigante": "terror / grito_intenso -> DKDownwardFall (140pt, interlineado 87%, contorno 4px). Frases/ataques enormes estilo caligrafía sobre arte.",
+    "nota_o_letrero_pequeno": "cuadro_texto -> Roboto-Regular (32pt, interlineado 118%). Notas aclaratorias (*Letrero: ...) y créditos dentro de cuadros.",
+    "ficha_presentacion_personaje": "presentacion_personaje -> DeadheadRough (36pt, interlineado 95%, centrado). Tarjetas de presentación de personaje.",
+    "portada_capitulo": "titulo_portada -> TimesNewRomanPS-BoldMT (40pt, blanco, contorno negro 5px, interlineado 110%, centrado).",
+    "interfaz_rpg_pixel": "pixel_rpg -> Pixeled (30pt, blanco sobre negro, interlineado 135%, sin Ú)."
+  },
+  "mapa_emocion_a_tipo_globo": {
+    "normal": "MeanwhileCC (42pt @1440px, 105%) — diálogo estándar en globo oval",
+    "pensamiento": "MeanwhileCC (40pt, 105%) — narración o pensamiento en globo oval",
+    "grito_soft": "CCAbsolutelyFabulous (105 %) para gritos moderados y réplicas sobresaltadas. Ajusta el tamaño al cuadro útil con las muestras del capítulo 15.",
+    "grito": "CCAbsolutelyFabulous (96pt, 91%) — globos dentados/con picos y llamados en shock",
+    "verguenza": "KomikaBoo (42pt, 95%) — globos temblorosos/ondulados de nervios, alivio o shock",
+    "impacto": "DKDisplayPatrol-Regular (96pt, 80%, horizontal_scale_pct=75) — revelaciones intensas y voz de Haru Shura (alias: enfasis, terror_2)",
+    "nerviosismo_soft": "NeetsHandRegular (32pt, 95%) — apartes manuscritos pequeños (alias: llamada)",
+    "fuera_de_globo": "CCAstroCityInt-BoldItalic (44pt, 105%, contorno blanco 4px) — diálogo flotante sobre arte/líneas",
+    "panico_flotante": "CCAstroCityInt-Italic (36pt, 105%, OuterGlow blanco 5px / spread 100%) — pensamientos/reacciones flotantes sobre trama",
+    "ataque": "DKCinnabarBrush (130pt, 92%, horizontal_scale_pct=62, contorno blanco 4px) — nombres de ataques/técnicas sobre arte",
+    "grito_nervioso": "BadaBoomProBB (96pt, 95%, contorno 4px) — reacción cómica gigante (alias: sol)",
+    "terror": "DKDownwardFall (140pt, 87%, contorno 4px) — frases/ataques enormes sobre arte (alias: grito_intenso)",
+    "cuadro_texto": "Roboto-Regular (32pt, 118%) — notas y créditos dentro de recuadro",
+    "presentacion_personaje": "DeadheadRough (36pt, 95%, centrado) — caja de presentación de personaje",
+    "titulo_portada": "TimesNewRomanPS-BoldMT (40pt, 110%, blanco, contorno negro 5px, centrado)",
+    "pixel_rpg": "Pixeled (30pt, 135%, blanco sobre negro, sin acentos mayúscula como Ú)",
+    "globo_negro": "MeanwhileCC (38pt, 105%, blanco)",
+    "puntos": "LaffayetteComicPro (38pt, 105%)",
+    "dialogo_escolar": "KomikaJam (105 %) para saludos de las alumnas, ánimos y pregones del club de periodismo.",
+    "cuenta_regresiva": "CCAstroCityInt-Italic blanco (105 %) para el cierre narrativo sobre negro.",
+    "aviso_boxeo": "DeadheadRough blanco (95 %) para el aviso dentro de la columna negra de la noticia.",
+    "rotulo_diagrama": "DeadheadRough negro (105 %) para rótulos breves de diagramas como Estudiante.",
+    "impacto_exterior": "DKDisplayPatrol-Regular (80 %, escala horizontal 73 %) para la continuación exterior de un grito de impacto."
+  },
+  "referencia_psd_corregidos": "glosarios/salamander/typeo_capitulo_15.md"
+}

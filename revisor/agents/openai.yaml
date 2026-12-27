@@ -1,0 +1,4 @@
+interface:
+  display_name: "OCR Local + Revisor IA"
+  short_description: "Ejecutar OCR local (Capikoma/Koharu), revisar visualmente como IA y retroalimentar errores"
+  default_prompt: "Usa $ocr-local-revisor para ejecutar el OCR local, verificar visualmente las mascaras y lecturas, corregir errores y registrar la retroalimentacion."

@@ -1,0 +1,414 @@
+{
+  "profile": "Boku no Kanojo wa Dekkawaii",
+  "chapter": 25,
+  "policy": "NeetsHandRegular para corazones, estrellas y notas musicales, y para susurros y comentarios exteriores según el estilo.",
+  "use": "Comparar la RAW completa, la forma y el tono. Las muestras orientan la revision visual.",
+  "examples": [
+    {
+      "category": "ovalo",
+      "raw": "002.jpg",
+      "bbox": [
+        342,
+        737,
+        548,
+        1008
+      ],
+      "style": "normal",
+      "fonts": [
+        "LaffayetteComicPro"
+      ],
+      "sample": "ovalo.png",
+      "note": "Contorno ovalado continuo y cola corta.",
+      "size_pt": 27,
+      "leading_pt": 28
+    },
+    {
+      "category": "lobulado_compartido",
+      "raw": "005.jpg",
+      "bbox": [
+        951,
+        25,
+        1331,
+        514
+      ],
+      "style": "normal",
+      "fonts": [
+        "LaffayetteComicPro"
+      ],
+      "sample": "lobulado_compartido.png",
+      "note": "Dos bloques de dialogo en lobulos conectados.",
+      "size_pt": 27,
+      "leading_pt": 28
+    },
+    {
+      "category": "onda_nerviosa",
+      "raw": "004.jpg",
+      "bbox": [
+        415,
+        1254,
+        662,
+        1645
+      ],
+      "style": "grito_soft",
+      "fonts": [
+        "KomikaBoo"
+      ],
+      "sample": "onda_nerviosa.png",
+      "note": "Ondas cerradas, intervencion sobresaltada. Los PSD corregidos también usan Komika Boo en los globos de borde ondulado suave de 006.jpg (1107,132–1285,416) y 022.jpg (1091,651–1277,938). Usar grito_soft en ese tipo de globo aunque la intervención sea corta.",
+      "size_pt": 41,
+      "leading_pt": 39
+    },
+    {
+      "category": "dentado",
+      "raw": "006.jpg",
+      "bbox": [
+        80,
+        1157,
+        334,
+        1711
+      ],
+      "style": "grito",
+      "fonts": [
+        "KomikaBoo"
+      ],
+      "sample": "dentado.png",
+      "note": "Puntas grandes e irregulares y exclamacion.",
+      "size_pt": 47,
+      "leading_pt": 45
+    },
+    {
+      "category": "radial_pensamiento",
+      "raw": "010.jpg",
+      "bbox": [
+        1037,
+        142,
+        1248,
+        532
+      ],
+      "style": "radial_pensamiento",
+      "fonts": [
+        "CCSlaphappy"
+      ],
+      "sample": "radial_pensamiento.png",
+      "note": "Rayos finos y monologo interior.",
+      "size_pt": 53,
+      "leading_pt": 45
+    },
+    {
+      "category": "radial_impacto",
+      "raw": "003.jpg",
+      "bbox": [
+        362,
+        717,
+        904,
+        1535
+      ],
+      "style": "sol",
+      "fonts": [
+        "CCSlaphappy"
+      ],
+      "sample": "radial_impacto.png",
+      "note": "Rayos largos, remate enfatico.",
+      "size_pt": 66,
+      "leading_pt": 58
+    },
+    {
+      "category": "susurro_discontinuo",
+      "raw": "003.jpg",
+      "bbox": [
+        1052,
+        43,
+        1303,
+        505
+      ],
+      "style": "discontinuo",
+      "fonts": [
+        "DKSmilingCat"
+      ],
+      "sample": "susurro_discontinuo.png",
+      "note": "Borde discontinuo, frase recordada o en voz baja.",
+      "size_pt": 46,
+      "leading_pt": 39,
+      "coverage_note": "La fuente instalada carece de ¿ y ¡. Conservar la puntuación del español y revisar el typeo de las unidades que requieran esos signos."
+    },
+    {
+      "category": "discontinuo_suave",
+      "raw": "011.jpg",
+      "bbox": [
+        195,
+        483,
+        440,
+        794
+      ],
+      "style": "discontinuo",
+      "fonts": [
+        "DKSmilingCat"
+      ],
+      "sample": "discontinuo_suave.png",
+      "note": "Borde punteado fino, imaginacion.",
+      "size_pt": 46,
+      "leading_pt": 39,
+      "coverage_note": "La fuente instalada carece de ¿ y ¡. Conservar la puntuación del español y revisar el typeo de las unidades que requieran esos signos."
+    },
+    {
+      "category": "cartela",
+      "raw": "002.jpg",
+      "bbox": [
+        1046,
+        107,
+        1318,
+        501
+      ],
+      "style": "cuadro_texto",
+      "fonts": [
+        "DKSnemand"
+      ],
+      "sample": "cartela.png",
+      "note": "Marco rectangular de narracion.",
+      "size_pt": 35,
+      "leading_pt": 34
+    },
+    {
+      "category": "cartela_final",
+      "raw": "026.jpg",
+      "bbox": [
+        118,
+        1240,
+        452,
+        1852
+      ],
+      "style": "cuadro_texto",
+      "fonts": [
+        "DKSnemand"
+      ],
+      "sample": "cartela_final.png",
+      "note": "Marco de remate narrativo separado de la escena.",
+      "size_pt": 35,
+      "leading_pt": 34
+    },
+    {
+      "category": "dialogo_tierno",
+      "raw": "017.jpg",
+      "bbox": [
+        1006,
+        1178,
+        1309,
+        1517
+      ],
+      "style": "romantico",
+      "fonts": [
+        "KomikaJam"
+      ],
+      "sample": "dialogo_tierno.png",
+      "note": "Propuesta/confirmacion con enfasis tierno, estilo segun tono.",
+      "size_pt": 44,
+      "leading_pt": 40,
+      "horizontal_scale_pct": 75
+    },
+    {
+      "category": "subtitulo_escena",
+      "raw": "002.jpg",
+      "bbox": [
+        789,
+        589,
+        1274,
+        681
+      ],
+      "style": "subtitulo_escena",
+      "fonts": [
+        "DKBlackBamboo"
+      ],
+      "sample": "subtitulo_escena.png",
+      "note": "Texto de escena con cuadrado negro de entrada.",
+      "size_pt": 84,
+      "leading_pt": 77,
+      "horizontal_scale_pct": 75
+    },
+    {
+      "category": "exterior_inclinado",
+      "raw": "009.jpg",
+      "bbox": [
+        89,
+        1182,
+        491,
+        1361
+      ],
+      "style": "fuera_de_globo",
+      "fonts": [
+        "NeetsHandRegular"
+      ],
+      "sample": "exterior_inclinado.png",
+      "note": "Nota manuscrita levemente descendente hacia la derecha.",
+      "size_pt": 37,
+      "leading_pt": 36,
+      "orientation_note": "Conservar el color, el contorno y la inclinación de la RAW. Registrar el giro del texto exterior en typeo_rotation. Componer en formato oración. La fuente instalada carece de ü y Ü."
+    },
+    {
+      "category": "exterior_vertical_inclinado",
+      "raw": "022.jpg",
+      "bbox": [
+        1130,
+        920,
+        1347,
+        1234
+      ],
+      "style": "fuera_de_globo",
+      "fonts": [
+        "NeetsHandRegular"
+      ],
+      "sample": "exterior_vertical_inclinado.png",
+      "note": "Columnas japonesas inclinadas. Trasladar el giro respecto al eje vertical.",
+      "size_pt": 37,
+      "leading_pt": 36,
+      "orientation_note": "Conservar el color, el contorno y la inclinación de la RAW. Registrar el giro del texto exterior en typeo_rotation. Componer en formato oración. La fuente instalada carece de ü y Ü."
+    },
+    {
+      "category": "exterior_enfatico",
+      "raw": "011.jpg",
+      "bbox": [
+        786,
+        563,
+        1306,
+        782
+      ],
+      "style": "flotante_hueco",
+      "fonts": [
+        "NeetsHandRegular"
+      ],
+      "sample": "exterior_enfatico.png",
+      "note": "Comentario flotante con contorno contrastante.",
+      "size_pt": 62,
+      "leading_pt": 59,
+      "orientation_note": "Conservar el color, el contorno y la inclinación de la RAW. Registrar el giro del texto exterior en typeo_rotation. Componer en formato oración. La fuente instalada carece de ü y Ü."
+    },
+    {
+      "category": "exterior_contorno",
+      "raw": "026.jpg",
+      "bbox": [
+        1083,
+        1385,
+        1309,
+        1735
+      ],
+      "style": null,
+      "fonts": [],
+      "sample": "exterior_contorno.png",
+      "note": "Portada: limpiar el logotipo y los textos promocionales del rótulo principal, conservando el número 25 y la ilustración. Página 26: limpiar el avance editorial exterior inclinado. Usar role=editorial, sin traducción ni capa de typeo.",
+      "action": "solo_limpieza",
+      "role": "editorial"
+    },
+    {
+      "category": "texto_integrado",
+      "raw": "008.jpg",
+      "bbox": [
+        1077,
+        326,
+        1390,
+        600
+      ],
+      "style": "texto_integrado",
+      "fonts": [
+        "MyriadPro-Bold",
+        "MyriadPro-Regular"
+      ],
+      "sample": "texto_integrado.png",
+      "note": "Interfaz de teléfono en perspectiva. Conservar la inclinación de la línea y el diseño del soporte.",
+      "size_pt": 39,
+      "leading_pt": 36
+    },
+    {
+      "category": "documento",
+      "raw": "004.jpg",
+      "bbox": [
+        780,
+        504,
+        1062,
+        945
+      ],
+      "style": "texto_integrado",
+      "fonts": [
+        "MyriadPro-Bold",
+        "MyriadPro-Regular"
+      ],
+      "sample": "documento.png",
+      "note": "Hoja de examen integrada al dibujo. Conservar la orientación de la hoja.",
+      "size_pt": 39,
+      "leading_pt": 36
+    },
+    {
+      "category": "efecto_sonoro",
+      "raw": "006.jpg",
+      "bbox": [
+        46,
+        563,
+        412,
+        914
+      ],
+      "style": null,
+      "fonts": [],
+      "sample": "efecto_sonoro.png",
+      "note": "Conservar intactas las onomatopeyas y los globos que solo contienen signos, incluidos !!, ?, ... y combinaciones. Excluir su tinta de las máscaras de limpieza incluso cuando se mezcle con un candidato válido. Usar selected=false cuando toda la unidad sea de preservación.",
+      "action": "conservar_raw",
+      "selected": false
+    },
+    {
+      "category": "solo_signos",
+      "raw": "015.jpg",
+      "bbox": [
+        54,
+        737,
+        333,
+        895
+      ],
+      "style": null,
+      "fonts": [],
+      "sample": "solo_signos.png",
+      "note": "Conservar intactas las onomatopeyas y los globos que solo contienen signos, incluidos !!, ?, ... y combinaciones. Excluir su tinta de las máscaras de limpieza incluso cuando se mezcle con un candidato válido. Usar selected=false cuando toda la unidad sea de preservación.",
+      "action": "conservar_raw",
+      "selected": false
+    },
+    {
+      "category": "portada",
+      "raw": "001.jpg",
+      "bbox": [
+        130,
+        1431,
+        1319,
+        1932
+      ],
+      "style": null,
+      "fonts": [],
+      "sample": "portada.png",
+      "note": "Portada: limpiar el logotipo y los textos promocionales del rótulo principal, conservando el número 25 y la ilustración. Página 26: limpiar el avance editorial exterior inclinado. Usar role=editorial, sin traducción ni capa de typeo.",
+      "action": "solo_limpieza",
+      "role": "editorial"
+    },
+    {
+      "category": "cintillo_editorial",
+      "raw": "026.jpg",
+      "bbox": [
+        115,
+        1849,
+        687,
+        1923
+      ],
+      "style": "texto_integrado",
+      "fonts": [
+        "MyriadPro-Bold",
+        "MyriadPro-Regular"
+      ],
+      "sample": "cintillo_editorial.png",
+      "note": "Pie de revista con fecha y avance del siguiente número.",
+      "size_pt": 39,
+      "leading_pt": 36
+    }
+  ],
+  "capitalizacion": "Escribir todo el texto español en formato oración, con mayúsculas iniciales y nombres propios. Conservar las versalitas o mayúsculas cuando sean parte del diseño de la fuente. La intensidad y el tipo de globo no cambian esta regla.",
+  "exterior": {
+    "fuera_de_globo": "Susurro o comentario exterior negro con contorno blanco.",
+    "fuera_de_globo_bold": "Comentario exterior negro con contorno blanco.",
+    "fuera_de_globo_blanco": "Susurro o comentario exterior blanco con contorno negro.",
+    "flotante_hueco": "Comentario exterior blanco con contorno negro."
+  },
+  "typography_reference": "PSD corregidos del capítulo 25. Tamaños nominales a 1440 px."
+}

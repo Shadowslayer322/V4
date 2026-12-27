@@ -1,0 +1,179 @@
+{
+  "serie": "Boku no Kanojo wa Dekkawaii",
+  "titulo_es": "Mi Novia es Grande y Linda",
+  "logo_portada_png": "C:\\Users\\USER\\Desktop\\SCAN\\BOKU NO KANOJO\\titulo.png",
+  "config_tipografia": "config_boku_no_kanojo.json",
+  "idioma_raw": "ja",
+  "regla_mayusculas": {
+    "sentence_case": [
+      "normal",
+      "enfasis",
+      "cuadro_shock",
+      "cuadro_texto",
+      "narracion",
+      "sol",
+      "impacto",
+      "grito_radial",
+      "pensamiento",
+      "fuera_de_globo",
+      "fuera_de_globo_bold",
+      "nerviosismo_soft",
+      "llamada",
+      "flotante_hueco",
+      "grito_hueco",
+      "subtitulo_escena",
+      "titulo_portada",
+      "cartel",
+      "grito",
+      "grito_soft",
+      "grito_nervioso",
+      "grito_intenso",
+      "terror",
+      "terror_2",
+      "verguenza",
+      "romantico",
+      "nube_cute",
+      "alegre",
+      "nube_cute_2",
+      "excitado",
+      "grito_lower",
+      "radial_pensamiento",
+      "discontinuo",
+      "fuera_de_globo_blanco",
+      "texto_integrado"
+    ],
+    "all_caps_obligatorio": [],
+    "minusculas_obligatorio": [],
+    "nota": "Escribir todo el texto español en formato oración, con mayúsculas iniciales y nombres propios. Conservar las versalitas o mayúsculas cuando sean parte del diseño de la fuente. La intensidad y el tipo de globo no cambian esta regla."
+  },
+  "reglas_puntuacion": {
+    "signos_dobles": "Usar combinaciones expresivas fieles al Cap. 24: '¡¿...?!' (sorpresa/incredulidad), '¡¡...!!' (alaridos o declaraciones fuertes), '¿¿...??' (desconcierto cómico como '¿¿QUÉ DIJERON??').",
+    "comillas": "Siempre comillas rectas '\"...\"' (nunca '«»').",
+    "tartamudeo": "Usar 'P... POR SER COMO SOY...', 'S... sí...', 'M... MENOS MAL.' o guion corto '¡N-NO ERA...', 'B-BUENO...'.",
+    "alargamientos": "Vocales repetidas ('Azuuu...', '¡¿EEEH?!') y tilde '~' o doble tilde '~~' en finales tiernos/cantados ('Ayame-chan~~', 'Jejeje~', 'PUES VERÁS~'). Nota: ps_worker.jsx normaliza '~~' a '~' por defecto.",
+    "subtitulos_escena": "Eliminar siempre el cuadrado inicial '■' de la RAW (ej. '■特大の誤解' -> 'UN MALENTENDIDO COLOSAL'), conservando adornos como '☆☆' ('■Best Friend Forever☆☆' -> 'MEJORES AMIGOS POR SIEMPRE☆☆')."
+  },
+  "reglas_limpieza_y_sfx": {
+    "no_tocar_sfx": true,
+    "sfx_preservados_cap24": [
+      "ええ",
+      "ええっ",
+      "ハー…",
+      "ふう…",
+      "ほっ…",
+      "ふっ",
+      "うん",
+      "っ",
+      "ぺこ",
+      "ブバッ",
+      "ゴバサァッ!!",
+      "ズーン…",
+      "ガッ",
+      "はっ",
+      "ギュ…",
+      "わ…わぁ…",
+      "ドッ",
+      "ザワ"
+    ],
+    "no_tocar_globos_solo_puntuacion": true,
+    "globos_puntuacion_preservados": "NUNCA limpiar ni re-typear globos de la RAW que contengan únicamente signos/puntos: '……', '…？', '…！', '…!?', '!', '!!!', '!?'.",
+    "no_tocar_carteles_fondo": true,
+    "carteles_preservados_cap24": [
+      "KIRARA",
+      "SHOKUPAN",
+      "KEN",
+      "NEW!",
+      "NO SMOKING",
+      "方舟歯科",
+      "休診のお知らせ",
+      "#24 (portada)"
+    ],
+    "limpiar_portada": "En portada (pág. 1), limpiar con GenFill/relleno el logo japonés superior ('僕の彼女はデッカワイイ / MY GIRL FRIEND IS TOO CUTE!'), el recuadro promocional del tomo 4, los textos verticales de revista sobre el abrigo/nieve y 'presented by sanorin' abajo a la derecha. Conservar intacto el círculo '#24'. Colocar encima 'C:\\Users\\USER\\Desktop\\SCAN\\BOKU NO KANOJO\\titulo.png'.",
+    "limpiar_editorial": "Limpiar sin traducir la cabecera de revista superior (ej. '僕の彼女はデッカワイイ' en pág. 16) con blanco sólido y el cintillo/pie editorial inferior ('次号につづく / 1月号11月27日(金)発売!!' y globo editorial lateral en pág. 22) con GenFill/relleno.",
+    "limpiar_tramas_screentone": "NUNCA usar fondo_globo='blanco' dentro de globos grises o con trama de puntos (ej. pág. 2, pág. 14). Usar fondo_globo='sin_globo' o 'transparente' + regiones_texto ceñidas para que GenFill reconstruya la trama, y aplicar stroke blanco exterior de 5px al texto.",
+    "limpiar_subtitulos_escena": "Limpiar el texto entero del subtítulo '■...' incluyendo el '■' con GenFill/relleno sin dañar el fondo ni los adornos '☆☆' o corazones dibujados, y typear con subtitulo_escena (DKBlackBamboo).",
+    "solo_limpieza_cap25": "Portada: limpiar el logotipo y los textos promocionales del rótulo principal, conservando el número 25 y la ilustración. Página 26: limpiar el avance editorial exterior inclinado. Usar role=editorial, sin traducción ni capa de typeo.",
+    "preservar_sfx_y_signos": "Conservar intactas las onomatopeyas y los globos que solo contienen signos, incluidos !!, ?, ... y combinaciones. Excluir su tinta de las máscaras de limpieza incluso cuando se mezcle con un candidato válido. Usar selected=false cuando toda la unidad sea de preservación."
+  },
+  "personajes": {
+    "Komi (小見)": {
+      "nombre_completo": "Komi",
+      "como_lo_llaman": {
+        "Azu": "Komi-kun",
+        "Ayame": "Komichi",
+        "Ousaka": "Komi"
+      },
+      "notas_habla": "Protagonista masculino. A Ousaka y Ayame los tutea ('tú'); a Azu la llama 'Obinata-san' en público/frente a otros (en pág. 19 también 'Obinata-san'). Tono algo nervioso, serio pero sincero."
+    },
+    "Azu (あず / 大日方)": {
+      "nombre_completo": "Azu Obinata",
+      "como_la_llaman": {
+        "Komi": "Obinata-san",
+        "Ayame": "Azu / Azuuu",
+        "Ousaka": "Obinata-san / Azu"
+      },
+      "notas_habla": "Protagonista femenina (alta y linda). Llama 'Komi-kun' a Komi, 'Ayame-chan' a Ayame y 'Ousaka-kun' a Ousaka. En momentos dulces/confesión de amor con Komi usa el estilo 'romantico' (DailyWALKER)."
+    },
+    "Ousaka (逢坂)": {
+      "nombre_completo": "Ousaka",
+      "como_lo_llaman": {
+        "Ayame": "Ousaka-kun (o Ousaka)",
+        "Komi": "Ousaka",
+        "Azu": "Ousaka-kun"
+      },
+      "notas_habla": "Amigo pelirrojo de Komi; expresivo, directo y algo dramático en los malentendidos. Llama 'Toudou-san' / 'Ayame-chan' a Ayame y 'Komi' a Komi."
+    },
+    "Ayame (あやめ / 東藤)": {
+      "nombre_completo": "Ayame Toudou",
+      "como_la_llaman": {
+        "Azu": "Ayame-chan",
+        "Ousaka": "Toudou-san / Ayame-chan",
+        "Komi": "Toudou-san"
+      },
+      "notas_habla": "Amiga de coleta oscura; intensa, dramatiza rápido ('¡¿Ayame-chan?!', '¿Seguirán siendo amigos de una tonta como yo...?'). Llama 'Komichi' a Komi, 'Azu' / 'Azuuu' a Azu y 'Ousaka-kun' a Ousaka."
+    },
+    "Hina (陽菜)": {
+      "nombre_completo": "Hina",
+      "como_la_llaman": {
+        "Mio": "Hina / Hinaaa"
+      },
+      "notas_habla": "Compañera de clase alegre (cap. 25). Fan de idols/oshi y competitiva con las notas; tutea a sus amigas."
+    },
+    "Mio (澪)": {
+      "nombre_completo": "Mio",
+      "como_la_llaman": {
+        "Hina": "Mio"
+      },
+      "notas_habla": "Compañera de clase, amiga cercana de Hina (cap. 25). Tono relajado y bromista."
+    },
+    "Hermana menor de Komi": {
+      "nombre_completo": "Hermana menor de Komi",
+      "como_lo_llama_a_komi": "Hermano (お兄)",
+      "notas_habla": "Hermana pequeña de Komi (cap. 25); directa y burlona con él."
+    }
+  },
+  "terminos_fijos": {
+    "あずみゃん": "Azumyan (apodo idol inventado para Azu)"
+  },
+  "mapa_emocion_a_tipo_globo": {
+    "normal": "Diálogo en óvalo o globo lobulado. LaffayetteComicPro, 27 pt, interlineado 28 pt, formato oración.",
+    "enfasis": "Diálogo en globo normal con peso extra / énfasis emotivo firme (LaffayetteComicPro + faux_bold, 38pt, 112%, Sentence Case)",
+    "cuadro_shock": "Cuadro rectangular blanco de impacto/desconcierto (LaffayetteComicPro + faux_bold, 49pt, 112%, Sentence Case)",
+    "grito": "Globo ondulado de sorpresa o dentado de grito. Komika Boo, 47 pt, interlineado 45 pt, formato oración.",
+    "grito_soft": "Globo ondulado de sorpresa o dentado con diálogo más denso. Komika Boo, 41 pt, interlineado 39 pt, formato oración.",
+    "grito_nervioso": "Alarido corto extremo o pánico cómico (CCCutthroat-LowerBoldItalic, 64pt, 102%, escala H 66%, TODO MAYÚSCULAS)",
+    "grito_lower": "Display cómico grande inclinado en minúsculas como '...están saliendo!?' (CCCutthroat-LowerBoldItalic, 82pt, 100%, escala H 62%, contorno blanco 7px, todo minúsculas)",
+    "cuadro_texto": "Cartela rectangular de narración o de cierre. DK Snemand, 35 pt, interlineado 34 pt, formato oración.",
+    "sol": "Radial de impacto. CCSlaphappy, 66 pt, interlineado 58 pt, formato oración.",
+    "pensamiento": "Monólogo interno, pensamiento en borde de viñeta o globo de pensamiento (AstounderRoundBB-Italic sin faux_bold, 46pt, 86%, escala H 78%, Sentence Case)",
+    "romantico": "Diálogo tierno. Komika Jam, 44 pt, interlineado 40 pt, escala horizontal 75 %, formato oración.",
+    "fuera_de_globo": "Susurro o comentario exterior negro con contorno blanco. Neets Hand, 37 pt, interlineado 36 pt. Conservar el color, el contorno y la inclinación de la RAW. Registrar el giro del texto exterior en typeo_rotation. Componer en formato oración. La fuente instalada carece de ü y Ü.",
+    "fuera_de_globo_bold": "Comentario exterior negro con contorno blanco. Neets Hand, 45 pt, interlineado 43 pt. Conservar el color, el contorno y la inclinación de la RAW. Registrar el giro del texto exterior en typeo_rotation. Componer en formato oración. La fuente instalada carece de ü y Ü.",
+    "flotante_hueco": "Comentario exterior blanco con contorno negro. Neets Hand, 62 pt, interlineado 59 pt. Conservar el color, el contorno y la inclinación de la RAW. Registrar el giro del texto exterior en typeo_rotation. Componer en formato oración. La fuente instalada carece de ü y Ü.",
+    "subtitulo_escena": "Rótulo de escena identificado por el cuadrado negro inicial de la RAW. DK Black Bamboo, 84 pt, interlineado 77 pt, escala horizontal 75 %. Componer en formato oración y conservar las mayúsculas propias de la fuente.",
+    "radial_pensamiento": "Globo de rayos finos para monólogo interior. CCSlaphappy, 53 pt, interlineado 45 pt, formato oración.",
+    "discontinuo": "Globo ovalado de borde discontinuo o punteado. DK Smiling Cat, 46 pt, interlineado 39 pt, formato oración. La fuente instalada carece de ¿ y ¡. Conservar la puntuación del español y revisar el typeo de las unidades que requieran esos signos.",
+    "fuera_de_globo_blanco": "Susurro o comentario exterior blanco con contorno negro. Neets Hand, 21 pt, interlineado 20 pt. Conservar el color, el contorno y la inclinación de la RAW. Registrar el giro del texto exterior en typeo_rotation. Componer en formato oración. La fuente instalada carece de ü y Ü.",
+    "texto_integrado": "Texto integrado en revistas, documentos, redes sociales, pantallas o cintillos. Myriad Pro Bold o Regular, 39 pt, interlineado 36 pt, formato oración. Al rotular, conservar la orientación visible y el diseño del soporte en la RAW."
+  }
+}

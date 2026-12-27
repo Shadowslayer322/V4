@@ -1,0 +1,152 @@
+{
+  "serie": "Noa-senpai wa Tomodachi.",
+  "formato_capitulos": {
+    "regular": "Archivo {num:03d}: Noa-senpai y ...",
+    "extra": "Extra {num:03d}: ..."
+  },
+  "personajes": {
+    "早乙女 乃亜": {
+      "nombre_completo": "Saotome Noa",
+      "como_la_llama_rihito": "Noa-senpai (Saotome-san al inicio formal)",
+      "como_la_llaman_colegas": "Saotome / Saotome-san / Saotome-chan",
+      "cuenta_secreta": "Noako",
+      "notas_habla": "Expresiva, usa '~' y '♡' cuando está animada; tartamudea o alarga vocales cuando entra en pánico o vergüenza; tutea a Rihito ('tú')."
+    },
+    "大塚 理人": {
+      "nombre_completo": "Otsuka Rihito",
+      "como_lo_llama_noa": "Rihito-kun (Otsuka-kun al inicio)",
+      "como_lo_llaman_colegas": "Otsuka / Otsuka-kun",
+      "notas_habla": "Tono calmado, directo, de 'bajo consumo'; trata a Noa-senpai de 'usted' (mantiene respeto tranquilo tanto en la oficina como en privado)."
+    },
+    "豊竹": {
+      "nombre": "Toyotake-san",
+      "rol": "Compañera/encargada de modelado 3D en la oficina (usa '~' al hablar de forma relajada, llama 'Saotome' a Noa)."
+    },
+    "岡崎": {
+      "nombre": "Okazaki-kun",
+      "rol": "Compañero de oficina."
+    },
+    "早瀬": {
+      "nombre": "Hayase / Hayase-kun",
+      "rol": "Compañero de 2.º año en el equipo 3D (estómago débil)."
+    },
+    "立花 リリナ": {
+      "nombre": "Tachibana Ririna (Tachibana-san)",
+      "rol": "Compañera de oficina, fan de la cuenta secreta Noako."
+    },
+    "衣谷": {
+      "nombre": "Kinuya-san",
+      "rol": "Compañero/a de oficina con lentes (diseñador/a)."
+    },
+    "ネギえもん": {
+      "nombre": "Negiemon / Negi-chan (葱衛門さん / 葱ちゃん)",
+      "rol": "Amiga otaku de internet de Noa (Noako)."
+    },
+    "ゆうき": {
+      "nombre": "Yuuki-kun",
+      "rol": "Exnovio de Noa."
+    },
+    "大塚 れに": {
+      "nombre": "Otsuka Reni / Reni",
+      "rol": "Hermana menor de Rihito (lo llama 'おにい' -> 'hermano'; suele hablar de sí misma en tercera persona como 'Reni')."
+    },
+    "チョコ": {
+      "nombre": "Choco",
+      "rol": "Perro pomerania de la familia Otsuka."
+    },
+    "ユア様": {
+      "nombre": "Yua-sama / Yua",
+      "rol": "Líder del grupo K-pop femenino Ivulit (19 años, 172 cm), oshi de Noa."
+    },
+    "リンリンちゃん": {
+      "nombre": "Rinrin-chan",
+      "rol": "Integrante del grupo K-pop Eshupa, amiga de Yua-sama."
+    },
+    "ミカちゃん": {
+      "nombre": "Mitsushima Mika / Mika-chan / Mitsushima-san (密島 ミカ)",
+      "rol": "Amiga de Reni y compañera de nuevo ingreso en la oficina; llama 'onii-chan' a Rihito."
+    },
+    "のあ子": {
+      "nombre": "Noako (@noako*chang)",
+      "rol": "Cuenta secreta de Twitter de Saotome Noa."
+    },
+    "のあパイ": {
+      "nombre": "Noa-pai",
+      "rol": "Apodo cute de Noa (sus fans en el epílogo: 'のあパイペン' -> Noa-paipens)."
+    },
+    "りっひー": {
+      "nombre": "Rihhii",
+      "rol": "Peluche negro de conejo de Noa."
+    },
+    "シンデレラちゃん": {
+      "nombre": "Cinderella-chan",
+      "rol": "Personaje del juego con traje de idol diseñado por Rihito."
+    },
+    "リュートくん": {
+      "nombre": "Ryuuto-kun",
+      "rol": "Concursante del reality de citas \"AsuSuki\"."
+    }
+  },
+  "terminos_fijos": {
+    "らいん / RINE": "RINE",
+    "Twitter / X": "Twitter",
+    "チェンソー / Saw Man": "\"Saw Man\" / \"Nokogiriman\" (personajes: Haru-kun, Yamada)",
+    "レンくんはただの友達": "\"Ren-kun es solo un amigo\" (personaje: Ren-kun)",
+    "ベスティア様": "Lord Bestia",
+    "省エネ生活": "vida de bajo consumo",
+    "割り (3D modeling)": "polígonos / subdivisión",
+    "プラトゥーン": "Pplatoon",
+    "エネルギーバンパイア": "vampiro energético",
+    "納会": "fiesta de cierre",
+    "イソスタ": "Isosta",
+    "イヴリット": "Ivulit",
+    "エシュパ": "Eshupa",
+    "エリデンリング": "Eliden Ring",
+    "twitear": "twitear / twiteando (no 'tuitear')",
+    "Switch": "Switch (consola, no 'Twich')",
+    "新規PJ \"blaze\" (ブレイズ)": "proyecto \"Blaze\" (nuevo proyecto en fase beta al que trasladan a Rihito)",
+    "ヘルクラ": "Herukura (nombre corto del proyecto actual de Rihito y Noa)",
+    "理人断ち / 理人くん断ち": "abstinencia de Rihito / abstinencia de Rihito-kun",
+    "特別親友 / 特別親友扱い": "mejor amiga especial / trato especial de mejor amiga",
+    "明日、好きになります♡ / 明日好き": "\"Mañana me enamoraré♡\" / \"AsuSuki\" (reality de citas)",
+    "デデニー": "Dedeny (parodia de Disney)",
+    "ケンタッピー": "Kentappy (parodia de KFC / KFP)",
+    "TGS（東都ゲームショウ）": "TGS (Touto Game Show)",
+    "フロム": "From (referencia a FromSoftware)",
+    "バリキャリ / バリキャリモード": "ejecutiva / modo profesional",
+    "神対応 / 塩対応": "trato divino / trato frío",
+    "リアコ / リア恋ファン": "amor de verdad / fan enamorada de verdad",
+    "東京ドーム": "Tokyo Dome"
+  },
+  "reglas_puntuacion": {
+    "comillas": "Usar comillas rectas '\"...\"' (nunca angulares '«»', las fuentes comic no traen ese glifo)",
+    "guion_corte": "Usar guion corto '-' en interrupciones y cortes (nunca raya larga '—')",
+    "tilde_onda": "Usar tilde simple '~' (nunca doble '~~')"
+  },
+  "mapa_emocion_a_tipo_globo": {
+    "normal": "Globos normales (MeanwhileRegular / MeanwhileBB, 38pt @1440px, AutoLeading)",
+    "puntos": "Globos/textos de solo puntos suspensivos '...' (LaffayetteComicPro, 38pt, AutoLeading)",
+    "grito": "Gritos principales (CCGantz - Black, 64pt, 105%)",
+    "grito_soft": "Gritos más suaves / énfasis hablado (ZudJuice, 42pt, AutoLeading)",
+    "grito_nervioso": "Alternativa gritos / nerviosismo o terror (2muchcoffee-Bold, 82pt, 105%)",
+    "sol": "Globos tipo sol (rayos radiales) y reacciones secas/sarcásticas (CCJimLeeBoldItalic, 44pt, AutoLeading)",
+    "nube_cute": "Globos Nube / Cute 1 — mayoría de diálogos dulces o cotidianos de Saotome/Noa (MulledWineSeason-Medium / fallback AstounderRoundLCBB-Regular, 40pt, 87% (relación 23-20), alias: alegre)",
+    "nube_cute_2": "Globos Nube / Cute 2 — exclamaciones alegres o momentos cute importantes (Goodlist / fallback CCSezWho, 52pt, AutoLeading, alias: excitado)",
+    "cute_grande": "Exclamaciones cute cortas y grandes de Noa o Reni con corazones/energía (SJNeetsHand, 64pt, AutoLeading, alias: nube_cute_3)",
+    "fuera_de_globo": "Textos fuera de globo o en globo transparente (KomikaHand, 36pt, AutoLeading, contorno blanco exterior 5px)",
+    "pensamiento": "Pensamientos / comentarios internos (KomikaHand, 34pt, AutoLeading)",
+    "globo_negro": "Diálogo dentro de globo negro, texto blanco (KomikaHand, blanco, 36pt, AutoLeading)",
+    "cuadro_texto": "Cuadros de texto / narración (Hey Comic / fallback AvenirNextRoundedW01-Bold, 42pt, 118%)",
+    "titulo_portada": "Títulos de capítulo en portadas (MatchaMint, 38pt, AutoLeading, 2 líneas, alineado según insignia, contorno blanco 5px)",
+    "verguenza": "Nerviosismo fuerte, vergüenza, pucheros o quejas mimadas de Noa (KomikaBoo, 42pt, 115%; añadir faux_bold=true en llanto fuerte o borde grueso)",
+    "nerviosismo_soft": "Nerviosismo más soft / chill, timidez o vacilación en charlas largas (Augie + FauxBold, 40pt, AutoLeading, alias: llamada)",
+    "impacto": "Globos importantes / líneas serias de peso e impacto (CCChatterboxR-Black, 48pt, 110%, alias: enfasis)",
+    "terror": "Terror / pánico extremo (DKSensoryOverload, 80pt, 105%, alias: grito_intenso)",
+    "terror_2": "Terror 2 / aura sombría, amenaza cómica o susurro inquietante (Pinkend, FauxBold, 90pt, 115%)",
+    "mensaje_telefono": "Mensajes del teléfono / chat RINE / cuerpo de tweets (ArialMT + FauxBold, 24pt, AutoLeading, alineado izquierda, alias: celular_ui, twitter_alt)",
+    "twitter": "Twitter encabezado / cuentas / nombres de usuario (LTSaeada-Black, 42pt, 110%)",
+    "twitter_alt": "Twitter cuerpo / posts (ArialMT + FauxBold, 24pt, AutoLeading, alineado izquierda)",
+    "presentacion_personaje": "Cuadros de presentación de personajes y notas técnicas/aclaratorias (Coolvetica-Regular, 30pt, 115%, centrado)",
+    "cuadro_llamada": "Globos/cuadros octagonales de llamadas de teléfono (AmesPro-Regular, 38pt, AutoLeading)"
+  }
+}

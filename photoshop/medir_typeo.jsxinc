@@ -1,0 +1,147 @@
+function typeoJSON(value) {
+    if(value===null)return 'null';
+    if(typeof value==='number')return isFinite(value)?String(value):'null';
+    if(typeof value==='boolean')return String(value);
+    if(typeof value==='string')return '"'+value.replace(/["\\\u0000-\u001f]/g,function(ch) {
+        return '\\u'+('0000'+ch.charCodeAt(0).toString(16)).slice(-4);
+    })+'"';
+    var parts=[];
+    if(value instanceof Array) {
+        for(var i=0;i<value.length;i++)parts.push(typeoJSON(value[i]));
+        return '['+parts.join(',')+']';
+    }
+    for(var key in value)if(value.hasOwnProperty(key))parts.push(typeoJSON(key)+':'+typeoJSON(value[key]));
+    return '{'+parts.join(',')+'}';
+}
+
+function writeTypeoSnapshot(path, snapshot) {
+    var file=File(path);
+    file.encoding='UTF8';
+    if(!file.open('w'))throw new Error('No se pudo registrar el typeo: '+file.fsName);
+    try { if(!file.write(typeoJSON(snapshot)))throw new Error(file.error); }
+    finally { file.close(); }
+}
+
+function snapshotTypeo(doc, expected, previous) {
+    var savedLayer=doc.activeLayer, records={}, ids={};
+    var wanted={}, sid=stringIDToTypeID;
+    for(var unit in expected)if(expected.hasOwnProperty(unit))wanted['@'+unit]=unit;
+    if(previous) {
+        for(var unit in previous)if(previous.hasOwnProperty(unit))ids['@'+previous[unit].layer_id]=unit;
+    }
+    function effect(desc, name) {
+        var key=sid(name);
+        if(!desc.hasKey(key))return null;
+        var spec=desc.getObjectValue(key), result={};
+        var enabled=sid('enabled'), size=sid('size'), color=sid('color');
+        if(spec.hasKey(enabled))result.enabled=spec.getBoolean(enabled);
+        if(spec.hasKey(size))result.size=spec.getUnitDoubleValue(size);
+        if(spec.hasKey(color)) {
+            var rgb=spec.getObjectValue(color), red=sid('red'), green=sid('green'), blue=sid('blue');
+            if(rgb.hasKey(red) && rgb.hasKey(green) && rgb.hasKey(blue)) {
+                result.color=[rgb.getDouble(red),rgb.getDouble(green),rgb.getDouble(blue)];
+            }
+        }
+        return result;
+    }
+    function measureLayer(id, layer) {
+        doc.activeLayer=layer;
+        var ref=new ActionReference();
+        ref.putEnumerated(sid('layer'),sid('ordinal'),sid('targetEnum'));
+        var descriptor=executeActionGet(ref), item=layer.textItem;
+        var text=descriptor.getObjectValue(sid('textKey')), ranges=text.getList(sid('textStyleRange'));
+        var faces=[], content=item.contents;
+        for(var r=0;r<ranges.count;r++) {
+            var span=ranges.getObjectValue(r), style=span.getObjectValue(sid('textStyle')), font=sid('fontPostScriptName');
+            var from=span.getInteger(sid('from')), to=span.getInteger(sid('to'));
+            if(style.hasKey(font) && /[^\s\u2661\u2665\u266a\u2605\u2606]/.test(content.substring(from,to))) {
+                var face=style.getString(font);
+                var found=false;
+                for(var k=0;k<faces.length;k++)if(faces[k]===face)found=true;
+                if(!found)faces.push(face);
+            }
+        }
+        var position=item.position, bounds=layer.boundsNoEffects, effects=null;
+        if(descriptor.hasKey(sid('layerEffects')))effects=descriptor.getObjectValue(sid('layerEffects'));
+        var effectNames=[];
+        if(effects)for(var e=0;e<effects.count;e++)effectNames.push(typeIDToStringID(effects.getKey(e)));
+        effectNames.sort();
+        var paragraph=item.kind===TextType.PARAGRAPHTEXT;
+        var rgb=null, angle=null;
+        try {
+            var ink=item.color.rgb;
+            rgb=[Math.round(ink.red),Math.round(ink.green),Math.round(ink.blue)];
+        } catch(mixedColor) {}
+        var transformKey=sid('transform');
+        if(text.hasKey(transformKey)) {
+            var transform=text.getObjectValue(transformKey), xx=sid('xx'), xy=sid('xy');
+            if(transform.hasKey(xx) && transform.hasKey(xy)) {
+                angle=Math.round(Math.atan2(transform.getDouble(xy),transform.getDouble(xx))*18000/Math.PI)/100;
+            }
+        }
+        records[id]={layer_id:layer.id, contents:content, fonts:faces.length?faces:[item.font],
+            size_pt:item.size.as('pt'), leading_pt:item.useAutoLeading?null:item.leading.as('pt'),
+            horizontal_scale_pct:item.horizontalScale, vertical_scale_pct:item.verticalScale,
+            tracking:item.tracking, kerning:String(item.autoKerning).split('.').pop().toLowerCase(),
+            color:rgb, angle:angle, orientation:String(item.direction),
+            position:[position[0].as('px'),position[1].as('px')],
+            bounds:[bounds[0].as('px'),bounds[1].as('px'),bounds[2].as('px'),bounds[3].as('px')],
+            box:paragraph?[item.width.as('px'),item.height.as('px')]:null,
+            effects:effectNames, stroke:effects?effect(effects,'frameFX'):null,
+            glow:effects?effect(effects,'outerGlow'):null};
+    }
+    function collect(container, list) {
+        for(var i=0;i<container.layers.length;i++) {
+            var layer=container.layers[i];
+            if(layer.typename==='LayerSet') {
+                if(previous)collect(layer,list);
+                continue;
+            }
+            if(layer.kind!==LayerKind.TEXT)continue;
+            list.push(layer);
+        }
+    }
+    try {
+        var textLayers=[];
+        collect(doc,textLayers);
+        if(previous) {
+            var selected={}, nameMatches={};
+            for(var i=0;i<textLayers.length;i++) {
+                var layer=textLayers[i];
+                var byId=ids['@'+layer.id];
+                if(byId) {
+                    if(selected.hasOwnProperty(byId))throw new Error('Capas duplicadas para '+byId);
+                    selected[byId]=layer;
+                }
+            }
+            for(var j=0;j<textLayers.length;j++) {
+                var candidate=textLayers[j];
+                if(ids['@'+candidate.id])continue;
+                var match=/^(.+?)_TYPEO(?:$|[ _])/.exec(candidate.name);
+                var byName=match && wanted['@'+match[1]];
+                if(!byName || selected.hasOwnProperty(byName))continue;
+                if(!nameMatches[byName])nameMatches[byName]=[];
+                nameMatches[byName].push(candidate);
+            }
+            for(var unit in nameMatches) {
+                if(nameMatches.hasOwnProperty(unit) && nameMatches[unit].length===1) {
+                    selected[unit]=nameMatches[unit][0];
+                }
+            }
+            for(var key in selected) {
+                if(selected.hasOwnProperty(key))measureLayer(key,selected[key]);
+            }
+        } else {
+            for(var n=0;n<textLayers.length;n++) {
+                var raw=textLayers[n];
+                var rawMatch=/^(.+?)_TYPEO(?:$|[ _])/.exec(raw.name);
+                var rawId=rawMatch && wanted['@'+rawMatch[1]];
+                if(!rawId)continue;
+                if(records.hasOwnProperty(rawId))throw new Error('Capas duplicadas para '+rawId);
+                measureLayer(rawId,raw);
+            }
+        }
+    }
+    finally { doc.activeLayer=savedLayer; }
+    return {width:doc.width.as('px'), height:doc.height.as('px'), ppi:doc.resolution, units:records};
+}

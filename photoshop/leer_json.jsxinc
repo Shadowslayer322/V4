@@ -1,0 +1,37 @@
+    function readJSON(file) {
+        file.encoding = 'UTF8';
+        if (!file.open('r')) throw new Error('No se pudo leer: ' + file.fsName);
+        var text = file.read(); file.close();
+        // Use the same parser regardless of the JSON globals installed by other scripts.
+        var at = 0;
+        function ws() { while (/\s/.test(text.charAt(at)) && at < text.length) at++; }
+        function value(depth) {
+            if (depth > 64) throw new Error('JSON demasiado profundo.');
+            ws(); var c = text.charAt(at), result, key;
+            if (c === '"') {
+                at++; result = '';
+                while (at < text.length) {
+                    c = text.charAt(at++);
+                    if (c === '"') return result;
+                    if (c === '\\') {
+                        c = text.charAt(at++);
+                        if (c === 'u') { var hex = text.substr(at, 4); if (!/^[0-9a-fA-F]{4}$/.test(hex)) throw new Error('Escape Unicode inválido.'); result += String.fromCharCode(parseInt(hex,16)); at += 4; }
+                        else { var escapes = {'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'}; if (escapes[c] === undefined) throw new Error('Escape inválido.'); result += escapes[c]; }
+                    } else { if (c.charCodeAt(0) < 32) throw new Error('Carácter de control inválido.'); result += c; }
+                } throw new Error('Cadena sin cerrar.');
+            }
+            if (c === '[' || c === '{') {
+                var array = c === '['; at++; result = array ? [] : {}; ws();
+                if (text.charAt(at) === (array ? ']' : '}')) { at++; return result; }
+                while (at < text.length) {
+                    if (array) result.push(value(depth+1));
+                    else { ws(); if (text.charAt(at) !== '"') throw new Error('Clave JSON inválida.'); key=value(depth+1); ws(); if(text.charAt(at++)!==':') throw new Error('Falta dos puntos.'); result[key]=value(depth+1); }
+                    ws(); c=text.charAt(at++); if(c===(array?']':'}')) return result; if(c!==',') throw new Error('Falta coma.');
+                } throw new Error('Objeto sin cerrar.');
+            }
+            var token = /^(true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/.exec(text.substr(at));
+            if (!token) throw new Error('JSON inválido.'); at += token[0].length;
+            return token[0]==='true'?true:token[0]==='false'?false:token[0]==='null'?null:Number(token[0]);
+        }
+        var parsed=value(0); ws(); if(at!==text.length) throw new Error('Datos sobrantes en JSON.'); return parsed;
+    }

@@ -1,0 +1,38 @@
+[
+  {
+    "file": "manga-text-mask-shin3.onnx",
+    "bytes": 30821715,
+    "sha256": "a0dc1bf6ce533beec484f61b32986d0c3e67c8d30bd06b11b82782f974c0a3d6",
+    "url": "https://r2.capichan.com/capishot/models/manga-text-mask-shin3.onnx"
+  },
+  {
+    "file": "ocr-ja-manga-v6-small.onnx",
+    "bytes": 21143614,
+    "sha256": "c5cc5038a98c3df3e2d37de5716f603e2b0bcd3536c74078fdd91876a48a25ef",
+    "url": "https://r2.capichan.com/capishot/models/ocr-ja-manga-v6-small.onnx"
+  },
+  {
+    "file": "ocr-ja-v6.dict.txt",
+    "bytes": 74946,
+    "sha256": "f7aa897ca828a4c7c9e2739c30f9161a33306d532f020bcdb91dcfb664a5507e",
+    "url": "https://r2.capichan.com/capishot/models/ocr-ja-v6.dict.txt"
+  },
+  {
+    "file": "ocr-latin-capikoma-1.onnx",
+    "bytes": 10067179,
+    "sha256": "218f37d2370123bdb5efaf4f663af659c39138a78a93a44f679dc9b848c78045",
+    "url": "https://r2.capichan.com/capishot/models/ocr-latin-capikoma-1.onnx"
+  },
+  {
+    "file": "ocr-latin-capikoma-1.dict.txt",
+    "bytes": 284,
+    "sha256": "20fe40ac9872df601399fd9965d3c9cbe327cd09c6aa874b4c5dfde01a9be6a1",
+    "url": "https://r2.capichan.com/capishot/models/ocr-latin-capikoma-1.dict.txt"
+  },
+  {
+    "file": "ocr-lines-v5-mobile.onnx",
+    "bytes": 4826518,
+    "sha256": "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d",
+    "url": "https://r2.capichan.com/capishot/models/ocr-lines-v5-mobile.onnx"
+  }
+]

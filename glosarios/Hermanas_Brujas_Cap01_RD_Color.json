@@ -1,0 +1,412 @@
+{
+  "serie": "Hermanas Brujas",
+  "capitulo": 1,
+  "origen": "Ejemplos visuales de RD confirmados por el usuario y colores muestreados de la RAW del capítulo. La confirmación no amplía la máscara al fondo completo.",
+  "paginas": [
+    {
+      "pagina": "pagina_001.png",
+      "raw_sha256": "ffb047abed51de46ec98494d1e74359f981be0f991f1092f7bde5cc18463a065",
+      "unidades": [
+        {
+          "unidad": "texto_0002",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            223,
+            85,
+            127
+          ]
+        },
+        {
+          "unidad": "texto_0003",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            250,
+            161,
+            96
+          ]
+        },
+        {
+          "unidad": "texto_0004",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            65,
+            212,
+            185
+          ]
+        },
+        {
+          "unidad": "texto_0005",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            154,
+            186,
+            59
+          ]
+        },
+        {
+          "unidad": "texto_respuesta",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            187,
+            116,
+            195
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_002.png",
+      "raw_sha256": "b13105b62cd0bce7b1a4d741f222d7475d459d50822da8daf3c863272a896379",
+      "unidades": [
+        {
+          "unidad": "texto_0001",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            162,
+            12,
+            50
+          ]
+        },
+        {
+          "unidad": "texto_0006",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            13,
+            57,
+            137
+          ]
+        },
+        {
+          "unidad": "texto_0009",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            6,
+            82,
+            88
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_003.png",
+      "raw_sha256": "16f690ed2a82efb8c052952dd1c9b14a5f8c0cf9ffd3b44072d04552b611cc0b",
+      "unidades": [
+        {
+          "unidad": "texto_0004",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            100,
+            45,
+            154
+          ]
+        },
+        {
+          "unidad": "texto_0007",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            109,
+            189,
+            65
+          ]
+        },
+        {
+          "unidad": "texto_0012",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            229,
+            115,
+            69
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_004-005.png",
+      "raw_sha256": "bc6983f73abc70cb290423dd18d161f6bb4952ffd030b409e9d80f38c7e1eb00",
+      "unidades": [
+        {
+          "unidad": "texto_0010",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            138,
+            100,
+            90
+          ]
+        },
+        {
+          "unidad": "texto_0055",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": null,
+          "color": "Título multicolor. Conservar los colores y su posición por grupo visual."
+        },
+        {
+          "unidad": "texto_creditos",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": null,
+          "color": "Verificar tinta y fondos de etiquetas según la sección de créditos."
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_006.png",
+      "raw_sha256": "4b7b2449d81347e3f5abecddba2623d847d96f181d35980e178d179272002c2c",
+      "unidades": [
+        {
+          "unidad": "texto_0008",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_008.png",
+      "raw_sha256": "6bc781aea0d0b6f4fb09720ebab5d15f7eaff893b3630358463d74c4992aad5e",
+      "unidades": [
+        {
+          "unidad": "texto_0008",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "unidad": "texto_0010",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_009.png",
+      "raw_sha256": "a7b531f5ff44a985abebf582bbc2c352a94c23b1bf01450f2798869eb8de0790",
+      "unidades": [
+        {
+          "unidad": "texto_0007",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_010.png",
+      "raw_sha256": "41a995a3bbdceba2be6ebda592c32b881cd10db4ebeab679f774c4b0ed8e1f86",
+      "unidades": [
+        {
+          "unidad": "texto_0005",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_012.png",
+      "raw_sha256": "28a63ea95e0971296bb3f66555629c6531f015149e1e2d6dda3d18af3c63e142",
+      "unidades": [
+        {
+          "unidad": "texto_0003",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "unidad": "texto_0004",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_014.png",
+      "raw_sha256": "7e04d38d502c11408a8081e827cac28c4762ec78ec6f7e843def11e46c2c3d91",
+      "unidades": [
+        {
+          "unidad": "texto_0002",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "unidad": "texto_aparte",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_015.png",
+      "raw_sha256": "28e60bef7a73512e1faa3f8dad673ac9e039f3419fb4e0c531a3048415a24733",
+      "unidades": [
+        {
+          "unidad": "texto_0003",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_017.png",
+      "raw_sha256": "841c5dec7a6e846ec20736b6994cec7ac4a4c860ac4e2ecb6dbf9ec99e23cabc",
+      "unidades": [
+        {
+          "unidad": "texto_0008",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_022.png",
+      "raw_sha256": "5bb8c5629ba4ce29ce6dd9d5fcdcb664537c1546d933d0b4fd16a645ad931e17",
+      "unidades": [
+        {
+          "unidad": "texto_miau",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_023.png",
+      "raw_sha256": "b4953e167ed5153364a0e8ee8f3d4bc12c271983604b9e20b2c29e80438edc02",
+      "unidades": [
+        {
+          "unidad": "texto_0008",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "unidad": "texto_0012",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "unidad": "texto_mirada",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_026.png",
+      "raw_sha256": "d656c3ece0a5b8540622a32a4710f5ec39225186cb1d19c8e75aeaac96f0f334",
+      "unidades": [
+        {
+          "unidad": "texto_0004",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": "pagina_027.png",
+      "raw_sha256": "6728d48507e6e5a5a9a16f14c4468324c2b76ee6e9a343eee644d671a630a0ab",
+      "unidades": [
+        {
+          "unidad": "texto_0001",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "unidad": "texto_0004",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "unidad": "texto_0005",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "unidad": "texto_0002",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "unidad": "texto_0003",
+          "rd_confirmado_por_usuario": true,
+          "tinta_muestreada_rgb": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

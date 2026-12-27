@@ -1,0 +1,292 @@
+{
+  "serie": "Silver Mountain",
+  "titulo_jp": "シルバーマウンテン (銀嶺 Silver Mountain)",
+  "autor": "Kazuhiro Fujita (藤田和日郎)",
+  "titulo_es": "Silver Mountain",
+  "config_tipografia": "config_silver_mountain.json",
+  "idioma_raw": "ja",
+  "referencia_analizada": "Capítulo 18 (Worms Organization — Typer: Yamireko, 1222×1920 px página simple / 2444×1920 px doble)",
+  "formato_capitulos": {
+    "regular": "Capítulo {arco}: \"{titulo_arco}\" — Parte {parte}: {subtitulo}",
+    "ejemplo_cap18": "Capítulo 3: \"La mentira de Saida\" / Parte 6: Ati y Stec",
+    "estructura_jp": "第二章 (Capítulo 2) / 其ノ一 (Parte 1) — mantener formato de arco y parte cuando aparezca en portada"
+  },
+  "reglas_formato_y_casing": {
+    "regla_general": "Escribir diálogos, pensamientos y narración en formato oración natural en español latinoamericano (sin saltos de línea \\n en texto_es; usar silabeo automático de Photoshop).",
+    "comportamiento_fuentes_all_caps_nativas": "Las 4 fuentes principales de diálogo/grito/terror (CCVictorySpeech, CCVictorySpeech-Italic, BeatDownBB y CCShoutOut-Heavy) renderizan TODO EN MAYÚSCULAS de forma nativa aunque texto_es esté en formato oración.",
+    "comportamiento_dearly_departed": "DearlyDepartedBB (globos temblorosos/pánico/terror_2) es versalita nativa (small-caps): si texto_es se escribe en formato oración, la inicial y los nombres propios quedan ligeramente más altos que el resto de las letras, reproduciendo exactamente el efecto visto en Cap. 18 pág. 14 ('Justo...', 'Aunque...', 'Porque...', 'Sí.').",
+    "advertencia_ccmegacitydowntown": "CRÍTICO: CCMegaCityDowntown-HvIt y CCMegaCityDowntown-BoldItalic son fuentes bicamerales (tienen minúsculas reales). Como ps_worker.jsx no fuerza All-Caps automáticamente, cualquier bloque con 'titulo_portada', 'grito_soft', 'accion_geo' o 'fuera_de_globo' debe escribirse TODO EN MAYÚSCULAS en texto_es si se desea igualar el estilo exacto de Worms Organization (ej. 'CAPÍTULO 3: \"LA MENTIRA DE SAIDA\"', '¡MENOS MAL QUE FUI PRECAVIDO...!')."
+  },
+  "reglas_limpieza_y_sfx": {
+    "no_tocar_sfx": true,
+    "descripcion_sfx": "NO limpiar, borrar ni traducir ninguna onomatopeya japonesa (SFX) flotante o integrada en el dibujo (verificado en Cap. 18: ゴホォッ, ドカッ, ガラ, ダッ, ザザザ, チュポン, ぐぐ, ぽん, すー, コク, よじよじ, ぎゅ, わぁぁ, うおお, ゴウアアア, ドン, ほっ); dejar los SFX originales intactos.",
+    "excepcion_signos_en_globo": "Sí conservar/typear signos expresivos dentro de globos cerrados como '!?' o '...' (ej. pág. 4 '!?', pág. 9 'A ver...').",
+    "marcas_agua": "No aplicar limpiar_marcas_agua (limpiar_marcas_agua=false en config_silver_mountain.json).",
+    "alcance_limpieza": "Limpiar únicamente globos de diálogo, títulos de capítulo, carteles narrativos y créditos ajenos en márgenes."
+  },
+  "reglas_forma_globo_y_typeo": {
+    "ajustar_forma_globo": true,
+    "diamante_y_silabeo": "Usar siempre seed_globo (o poligono_globo_manual cuando el globo toque un borde abierto) para generar perfil_globo exacto, activar ajuste en diamante y permitir el silabeo automático con guion en español (igual que en Cap. 18: 'SACA-RÁS', 'VENDÉR-SELO', 'CONSUMIEN-DOSE').",
+    "reglas_por_forma_de_globo": {
+      "ovalado_vertical_liso": "Usar 'normal' (CCVictorySpeech 30pt, interlineado 100%) o 'pensamiento' (CCVictorySpeech-Italic 32pt, 102%) si es susurro cómplice/pensamiento; dejar márgenes blancos generosos (~15-22%) alrededor del bloque de texto.",
+      "ovalado_liso_narracion_o_frio": "Cuando el globo liso alargado contenga narración dramática, proverbios entre comillas o la voz fría/amenazante de un antagonista, usar 'narracion' / 'cuadro_texto' (BeatDownBB 46pt, 90%) o 'terror_2' (DearlyDepartedBB 68pt, 104%) si transmite pavor helado.",
+      "globo_doble_o_conectado": "Tratar cada lóbulo como un bloque independiente con su propio seed_globo o poligono_globo_manual para que el texto de cada lóbulo quede centrado en su óvalo sin invadir el cuello de unión.",
+      "globo_con_picos_o_nube_festoneada": "Usar 'grito' (BeatDownBB 54pt, interlineado 92%) o 'impacto'/'enfasis' (52pt, 92%). Párrafo más grande y compacto que llene el centro sin tocar los picos internos.",
+      "globo_lineas_cineticas_radiales": "En globos con borde de líneas radiales de combate/velocidad (Cap. 18 págs. 4-5), usar 'grito_soft' / 'accion_geo' (CCMegaCityDowntown-HvIt 40pt, interlineado 94%).",
+      "globo_tembloroso_ondulado": "Usar 'verguenza' (DearlyDepartedBB 48pt, interlineado 95%) en globos de contorno ondulado/tembloroso de pánico, llanto o súplica; usar 'nerviosismo_soft' / 'llamada' (40pt, 96%) para tartamudeos o susurros pequeños.",
+      "globo_alarido_o_pesadilla": "Para globos de 1 a 2 palabras con alaridos extremos o pesadillas (Cap. 18 págs. 6, 8, 9, 19), usar 'terror' / 'grito_intenso' (CCShoutOut-Heavy 120pt, interlineado 88%).",
+      "texto_flotante_o_portada": "Para título de capítulo flotante usar 'titulo_portada' (CCMegaCityDowntown-HvIt 74pt, interlineado 82%, contorno blanco 5px); para apartes pequeños sin globo cerrado usar 'fuera_de_globo' (CCMegaCityDowntown-BoldItalic 26pt, interlineado 100%, contorno blanco 3px)."
+    },
+    "nota_escala_horizontal_ps": "En Cap. 18, Yamireko aplica compresión horizontal en Photoshop para encajar texto alto en globos verticales angostos (~72-85% en BeatDownBB, ~50-65% en DearlyDepartedBB, ~45-50% en CCShoutOut-Heavy). ps_worker.jsx actual usa escala 100% y ajusta por tamaño de punto + perfil_globo."
+  },
+  "personajes": {
+    "Ginbei Haigou (拝郷 銀兵衛) / Gin (ギン) / Torakichi (寅吉)": {
+      "nombre_oficial": "Ginbei Haigou (Gin)",
+      "alias": "Torakichi (en la era Edo)",
+      "notas_habla": "Protagonista; maestro marcial y osteópata de 85 años rejuvenecido a niño de 10 años en Rakai. Habla con seguridad serena de anciano experto, directo y sin titubeos."
+    },
+    "Hyoudou Saeki (佐伯 兵頭) / Hyoudou (ヒョード)": {
+      "nombre_oficial": "Hyoudou Saeki (Hyoudou)",
+      "rol": "Rival de Ginbei; ex gran maestro de la Asociación Marcial Saeki (84 años rejuvenecido a niño).",
+      "notas_habla": "Tono despreocupado, burlón e impredecible frente a Ginbei."
+    },
+    "Saida (サイッダ)": {
+      "nombre_oficial": "Saida",
+      "raza": "Pueblo de los Tuatha (incapaces de mentir; envejecen mucho más despacio).",
+      "notas_habla": "Mantener grafía 'Saida' usada en Cap. 18. De niño (flashback): voz inocente, temblorosa/llorosa ('verguenza' / 'nerviosismo_soft', tutea o llama 'señora' / 'papá' / 'mamá'); de joven soldado/maga: firme y leal ('grito' / 'grito_soft' / 'normal')."
+    },
+    "Ati": {
+      "nombre_oficial": "Ati",
+      "rol": "Aldeana (ex camarera de taberna) esposa de Stec que acoge a Saida para venderla.",
+      "notas_habla": "Coloquial, codiciosa en voz baja ('pensamiento' en Cap. 18 p.8), desesperada y temblorosa ante el peligro ('verguenza'); canta coplas de taberna con 'cancion'."
+    },
+    "Stec": {
+      "nombre_oficial": "Stec",
+      "rol": "Marido de Ati.",
+      "notas_habla": "Rudo y avaro; tutea a Ati y trata a Saida de 'mocoso' / 'mina de oro'. En pánico usa 'verguenza' y al estallar de rabia usa 'grito'."
+    },
+    "Anciana narradora (la vieja de al lado)": {
+      "nombre_oficial": "Anciana vecina (narradora)",
+      "rol": "Hechicera anciana que enseñó magia a Saida de niño y relata su pasado.",
+      "notas_habla": "Voz pausada y ominosa al citar proverbios o narrar el pasado ('narracion' / BeatDownBB o 'normal' según el peso dramático)."
+    },
+    "Mago del sombrero puntiagudo": {
+      "nombre_oficial": "Hechicero / Mago esclavista",
+      "rol": "Antagonista usuario de magia de fuego que busca a los Tuatha.",
+      "notas_habla": "Arrogante y cruel; en combate usa 'grito_soft' (CCMegaCityDowntown-HvIt) o 'grito' (BeatDownBB), y al intimidar con calma helada usa 'terror_2' (DearlyDepartedBB) o 'narracion'."
+    },
+    "Katignis (カティグニス)": {
+      "nombre_oficial": "Katignis",
+      "notas_habla": "Objetivo perseguido en la isla por la Secta del Veneno Sagrado (Cap. 6 RAW)."
+    },
+    "Nijuurou / Tengu (二十郎 / 天狗)": {
+      "nombre_oficial": "Nijuurou / Tengu",
+      "notas_habla": "Entidad sobrenatural que arrebata los años a Ginbei y Hyoudou."
+    },
+    "Ilaria (イラーリア)": {
+      "nombre_oficial": "Ilaria",
+      "rol": "Contramaestre del barco Frazetta; miembro de la tribu guerrera Zanie."
+    },
+    "Jai (ジャイ)": {
+      "nombre_oficial": "Jai",
+      "rol": "Muchacho a bordo del Frazetta."
+    },
+    "Joffrid de las Llamas (炎のジョフリド)": {
+      "nombre_oficial": "Joffrid de las Llamas (Joffrid)",
+      "rol": "Hechicero musculoso con runas de fuego que vendió a Saida hace ~20 años; antagonista principal del Vol. 3.",
+      "notas_habla": "Arrogante y cruel; usa el arte mágica de llamas y los espíritus del fuego ('grito' / 'grito_soft' en combate; sus órganos/fragmentos tras ser cortados hablan por separado)."
+    },
+    "Zenar / Zeno (ゼナー / ゼノ)": {
+      "nombre_oficial": "Zenar / Zeno",
+      "rol": "Comandante de la Guardia del Gran Ducado de Arkev; hijo de terratenientes y amigo de la infancia de Saida.",
+      "notas_habla": "Saida lo trata formalmente de 'señor Zenar' y él le pide que lo llame 'Zeno' como hace 20 años."
+    },
+    "Wona (ウォーナ)": {
+      "nombre_oficial": "Wona",
+      "rol": "Niña del pueblo de los Tuatha protegida por Saida.",
+      "notas_habla": "Saida la trata de 'mi ama' / 'mi señora' (ご主人さま)."
+    },
+    "Kotoyo (琴代)": {
+      "nombre_oficial": "Kotoyo",
+      "rol": "Difunta esposa de Ginbei Haigou (hija del maestro/jefe yakuza del Dojo Yamaguchi).",
+      "notas_habla": "Amable y serena; Saeki la trata de 'señora Kotoyo'. Asociada al motivo de las flores de durazno ('invencible bajo el cielo')."
+    },
+    "Takayaberne (切断の精霊王 タカヤベルネ)": {
+      "nombre_oficial": "Takayaberne, el Rey Espíritu del Corte",
+      "rol": "Entidad gigante armada con espadas gemelas invocada por Saida mediante el rito de Jilzaona."
+    },
+    "Jilzaona (ジルザオーナ)": {
+      "nombre_oficial": "Jilzaona",
+      "rol": "Anciana invocadora encapuchada del pueblo que ejecuta el rito de «Volvamos ya a la Tierra de la Eterna Juventud»."
+    },
+    "Maestro Yamaguchi (山口先生)": {
+      "nombre_oficial": "Maestro Yamaguchi",
+      "rol": "Maestro del Dojo Yamaguchi (jujutsu clásico y kenpo chino) donde entrenaron Ginbei y Hyoudou de jóvenes, y padre de Kotoyo."
+    },
+    "Danaros (ダーナロス)": {
+      "nombre_oficial": "Danaros",
+      "rol": "Integrante del Primer Escuadrón Mágico que busca traer de vuelta a Saida."
+    },
+    "Tignis (ティグニス)": {
+      "nombre_oficial": "Tignis",
+      "rol": "Hermano menor de Katignis (el Dragón de Explosión Helada); aliado de Saida y los protagonistas."
+    },
+    "Porlock (ポーロック)": {
+      "nombre_oficial": "Porlock",
+      "rol": "Sumo sacerdote y hechicero presumido con subordinados usuarios de espíritus; crea el Orbe de Piedra Blanca para animar el mascarón de proa."
+    }
+  },
+  "terminos_fijos": {
+    "追い突き": "golpe en avance",
+    "正拳突き": "golpe de puño recto",
+    "船首像": "mascarón de proa",
+    "トークセン": "masaje tok sen",
+    "バシャの実": "fruto de basha",
+    "フラゼッ太": "Frazetta",
+    "シルバーマウンテン / 銀嶺": "Silver Mountain",
+    "螺界": "Rakai",
+    "トゥアハ / トゥアハの民": "Tuatha / pueblo de los Tuatha",
+    "トゥアハの子": "hijo de los Tuatha",
+    "賞金稼ぎ": "cazarrecompensas",
+    "聖毒派": "Secta del Veneno Sagrado",
+    "サイッダの嘘": "La mentira de Saida",
+    "フラゼッタ号": "Frazetta / barco Frazetta",
+    "ザニエ": "Zanie",
+    "佐伯武道会": "Asociación Marcial Saeki",
+    "アーケヴ大公国": "Gran Ducado de Arkev",
+    "魔行": "arte mágica",
+    "聖糧": "Sustento Sagrado",
+    "遠当ての剣": "Espada a distancia",
+    "壁創マドー / 「壁」": "Hekisou Madou / «Muro»",
+    "「帰りなん いざ 常若の国」の儀": "rito de «Volvamos ya a la Tierra de la Eterna Juventud»",
+    "常若の国": "Tierra de la Eterna Juventud",
+    "精霊の術": "arte de los espíritus",
+    "白石の玉": "Orbe de Piedra Blanca",
+    "魔道第一部隊": "Primer Escuadrón Mágico",
+    "認可印": "Sello de Autorización",
+    "ベクシンスキ港": "Puerto Beksinski",
+    "お面竜": "Dragón Enmascarado",
+    "山口道場": "Dojo Yamaguchi",
+    "桃の花 / 天下無敵": "flores de durazno («invencible bajo el cielo»)",
+    "Sindicato de Esclavistas de Girelmo": "Sindicato de Esclavistas de Girelmo",
+    "Comité de Traficantes de Cavos": "Comité de Traficantes de Cavos",
+    "cartílago tiroides / nuez de Adán": "cartílago tiroides / nuez de Adán",
+    "artes mágicas": "artes mágicas",
+    "sándwiches de pepino": "sándwiches de pepino"
+  },
+  "analisis_fuentes_y_ratios": {
+    "CCVictorySpeech": {
+      "archivo": "CCVictorySpeech.otf (Regular) / CCVictorySpeech-Italic.otf (Italic)",
+      "capH_sobre_pt": 0.79,
+      "pt_medido_1222px": "20.3-23.7 pt (Regular) | 28.0 pt (Italic)",
+      "base_size_pt_1440px": "30 pt (normal) | 32 pt (pensamiento)",
+      "leading_pct": "100% (normal) | 102% (pensamiento)",
+      "relacion_lead_sobre_capH": "1.25x - 1.27x",
+      "escala_horizontal_observada_pct": 100,
+      "soporta_espanol_completo": true,
+      "casing_nativo": "ALL-CAPS nativo",
+      "formas_globo": "Óvalo vertical liso estándar y susurro/pensamiento en globo redondeado",
+      "ejemplos_cap18": "Pág. 8 ('POCO A POCO SE...', 'TIENES RAZÓN, ATI...'), Pág. 9, Pág. 10"
+    },
+    "CCMegaCityDowntown": {
+      "archivo": "CCMegaCityDowntown-HvIt.ttf (Heavy Italic) / CCMegaCityDowntown-BoldItal.ttf (Bold Italic)",
+      "capH_sobre_pt": 0.76,
+      "pt_medido_1222px": "63.8 pt (portada) | 31.6-32.9 pt (acción) | 21.1 pt (aparte sin globo)",
+      "base_size_pt_1440px": "74 pt (titulo_portada) | 40 pt (grito_soft/accion_geo) | 26 pt (fuera_de_globo)",
+      "leading_pct": "82% (titulo_portada) | 94% (grito_soft) | 100% (fuera_de_globo)",
+      "relacion_lead_sobre_capH": "1.04x (portada) | 1.22x (acción) | 1.32x (aparte)",
+      "escala_horizontal_observada_pct": "85-100%",
+      "soporta_espanol_completo": true,
+      "casing_nativo": "Bicameral (tiene minúsculas; escribir TODO MAYÚSCULAS si se quiere igualar Cap. 18)",
+      "formas_globo": "Título flotante, globos con líneas cinéticas radiales de acción y apartes pequeños sin globo",
+      "ejemplos_cap18": "Pág. 4 (título y 2 globos de combate), Pág. 5 ('¡ES CIERTO!'), Pág. 12 (4 globos/apartes pequeños)"
+    },
+    "BeatDownBB": {
+      "archivo": "BeatDownBB.otf",
+      "capH_sobre_pt": 0.76,
+      "pt_medido_1222px": "42.1-51.8 pt (gritos/canto) | 32.9-46.1 pt (narración/proverbios/amenaza)",
+      "base_size_pt_1440px": "54 pt (grito) | 52 pt (impacto/enfasis/cancion) | 46 pt (narracion/cuadro_texto/sol)",
+      "leading_pct": "92-93% (gritos/canto) | 90% (narración)",
+      "relacion_lead_sobre_capH": "1.17x - 1.22x",
+      "escala_horizontal_observada_pct": "72-85%",
+      "soporta_espanol_completo": true,
+      "casing_nativo": "ALL-CAPS pincel itálica nativa",
+      "formas_globo": "Globos de picos/estallido, nube festoneada de furia, óvalos de narración dramática, proverbios y globos de canto con ♪",
+      "ejemplos_cap18": "Pág. 4 der., Pág. 6, Pág. 7, Pág. 9-10 (canción), Pág. 12, Pág. 13, Pág. 15, Pág. 17, Pág. 19, Pág. 20"
+    },
+    "DearlyDepartedBB": {
+      "archivo": "DearlyDepartedBB.otf",
+      "capH_sobre_pt": 0.82,
+      "pt_medido_1222px": "31.7-48.8 pt (temblor/pánico) | 57.8-113.4 pt (terror frío)",
+      "base_size_pt_1440px": "48 pt (verguenza) | 40 pt (nerviosismo_soft/llamada) | 68 pt (terror_2)",
+      "leading_pct": "95% (verguenza) | 96% (nerviosismo_soft) | 104% (terror_2)",
+      "relacion_lead_sobre_capH": "1.15x - 1.33x",
+      "escala_horizontal_observada_pct": "50-65%",
+      "soporta_espanol_completo": true,
+      "casing_nativo": "Versalita nativa (mayúsculas más altas que minúsculas)",
+      "formas_globo": "Globos ondulados/temblorosos de miedo/llanto y globos estrechos/alargados de terror paralizante",
+      "ejemplos_cap18": "Pág. 14 (pánico de Ati/Stec y llanto de Saida), Pág. 15 ('PAPÁ... MAMÁ...'), Pág. 17 ('N-NOSOTROS...'), Pág. 18 (mago + 'SÍ.')"
+    },
+    "CCShoutOut-Heavy": {
+      "archivo": "Comicraft - CCShoutOut Heavy.otf",
+      "capH_sobre_pt": 0.95,
+      "pt_medido_1222px": "95-119 pt",
+      "base_size_pt_1440px": "120 pt (terror / grito_intenso) | 112 pt (grito_nervioso)",
+      "leading_pct": "88%",
+      "relacion_lead_sobre_capH": "0.93x (apilado muy cerrado para alaridos de 2 líneas)",
+      "escala_horizontal_observada_pct": "45-50%",
+      "soporta_espanol_completo": true,
+      "casing_nativo": "ALL-CAPS pesado irregular",
+      "formas_globo": "Globos verticales de pesadilla, jadeo de terror o alarido de 1-2 palabras",
+      "ejemplos_cap18": "Pág. 6 ('¡SAIDA!'), Pág. 8 ('UGH... MNH...', 'AAAAAH...'), Pág. 9 ('AAAA AH...'), Pág. 19 ('¡¡PAPÁÁÁ!!')"
+    }
+  },
+  "guia_seleccion_globos_y_tipografia": {
+    "globo_oval_liso_dialogo": "normal -> CCVictorySpeech (30pt @1440px, interlineado 100%). Diálogo cotidiano y flashbacks tranquilos.",
+    "globo_oval_liso_susurro_o_pensamiento": "pensamiento -> CCVictorySpeech-Italic (32pt, interlineado 102%). Pensamientos internos o apartes cómplices en voz baja.",
+    "globo_lineas_radiales_accion": "grito_soft / accion_geo -> CCMegaCityDowntown-HvIt (40pt, interlineado 94%). Tensión de combate o golpes con líneas cinéticas radiales.",
+    "globo_picos_o_nube_furia": "grito / impacto / enfasis -> BeatDownBB (52-54pt, interlineado 92%). Gritos con picos, estallidos de ira o declaraciones fuertes.",
+    "globo_oval_narracion_o_amenaza": "narracion / cuadro_texto / sol -> BeatDownBB (46pt, interlineado 90%). Narración dramática, proverbios entre comillas o voz fría del villano.",
+    "globo_canto_notas_musicales": "cancion / alegre / nube_cute -> BeatDownBB (52pt, interlineado 93%). Cantos o coplas con notas musicales ♪.",
+    "globo_tembloroso_panico_llanto": "verguenza -> DearlyDepartedBB (48pt, interlineado 95%); nerviosismo_soft / llamada (40pt, 96%) para tartamudeos cortos.",
+    "globo_angosto_terror_helado": "terror_2 -> DearlyDepartedBB (68pt, interlineado 104%). Preguntas escalofriantes o respuestas de shock paralizante.",
+    "globo_alarido_pesadilla": "terror / grito_intenso / grito_nervioso -> CCShoutOut-Heavy (112-120pt, interlineado 88%). Alaridos de 1-2 palabras.",
+    "aparte_pequeno_sin_globo": "fuera_de_globo -> CCMegaCityDowntown-BoldItalic (26pt, interlineado 100%, contorno blanco 3px).",
+    "portada_capitulo": "titulo_portada -> CCMegaCityDowntown-HvIt (74pt, interlineado 82%, contorno blanco 5px, centrado)."
+  },
+  "mapa_emocion_a_tipo_globo": {
+    "normal": "CCVictorySpeech (30pt @1440px, 100%) — diálogo estándar en globo ovalado liso",
+    "pensamiento": "CCVictorySpeech-Italic (32pt, 102%) — pensamiento o susurro cómplice en globo liso",
+    "grito_soft": "CCMegaCityDowntown-HvIt (40pt, 94%) — tensión/acción en globo con líneas radiales (alias: accion_geo)",
+    "accion_geo": "CCMegaCityDowntown-HvIt (40pt, 94%) — alias directo de acción geométrica en combate",
+    "grito": "BeatDownBB (54pt, 92%) — globos de picos, estallido o nube festoneada de furia (también nube_cute_2 / excitado)",
+    "impacto": "BeatDownBB (52pt, 92%) — exclamaciones o golpes verbales de peso (alias: enfasis)",
+    "enfasis": "BeatDownBB (52pt, 92%) — énfasis dramático con pincel",
+    "narracion": "BeatDownBB (46pt, 90%) — narración dramática, proverbios o voz fría en globo liso (alias: cuadro_texto / sol)",
+    "cuadro_texto": "BeatDownBB (46pt, 90%) — bloques narrativos o recuadros de texto dramático",
+    "sol": "BeatDownBB (46pt, 90%) — voz amenazante fría o remate dramático",
+    "cancion": "BeatDownBB (52pt, 93%) — versos cantados con notas musicales ♪ (alias: alegre / nube_cute)",
+    "alegre": "BeatDownBB (52pt, 93%) — canto o júbilo desenfadado",
+    "nube_cute": "BeatDownBB (52pt, 93%) — compatible con canto/globo suave festoneado",
+    "nube_cute_2": "BeatDownBB (54pt, 92%) — compatible con exclamación intensa",
+    "excitado": "BeatDownBB (54pt, 92%) — compatible con euforia/arrebato",
+    "verguenza": "DearlyDepartedBB (48pt, 95%) — globos ondulados/temblorosos de pánico, culpa o llanto",
+    "nerviosismo_soft": "DearlyDepartedBB (40pt, 96%) — tartamudeo o susurro tembloroso corto (alias: llamada)",
+    "llamada": "DearlyDepartedBB (40pt, 96%) — jadeos o llamados quebrados cortos",
+    "terror_2": "DearlyDepartedBB (68pt, 104%) — amenaza helada o shock paralizante en globo alargado",
+    "terror": "CCShoutOut-Heavy (120pt, 88%) — alaridos extremos o pesadillas de 1-2 palabras (alias: grito_intenso)",
+    "grito_intenso": "CCShoutOut-Heavy (120pt, 88%) — grito desgarrador de máxima intensidad",
+    "grito_nervioso": "CCShoutOut-Heavy (112pt, 88%) — grito agudo de pánico extremo",
+    "fuera_de_globo": "CCMegaCityDowntown-BoldItalic (26pt, 100%, contorno blanco 3px) — diálogos pequeños sin globo cerrado",
+    "titulo_portada": "CCMegaCityDowntown-HvIt (74pt, 82%, contorno blanco 5px, centrado) — título/subtítulo de capítulo",
+    "titulo_logo": "CCMegaCityDowntown-HvIt (84pt, 85%, contorno blanco 5px, centrado) — logo/rótulo principal",
+    "globo_negro": "CCVictorySpeech (30pt, 100%, blanco) — globo de fondo negro",
+    "puntos": "LaffayetteComicPro (30pt, 100%) — globos de solo puntos suspensivos '...'",
+    "presentacion_personaje": "CCMegaCityDowntown-HvIt (44pt, 95%, centrado) — ficha/rótulo de personaje",
+    "cuadro_llamada": "10CentComics (42pt, 120%) — compatibilidad estándar",
+    "mensaje_telefono": "ComicHelvetic-Medium (38pt, 120%, izquierda) — compatibilidad estándar",
+    "celular_ui": "ComicHelvetic-Medium (38pt, 120%, izquierda) — compatibilidad estándar",
+    "twitter": "LTSaeada-Black (48pt, 110%) — compatibilidad estándar",
+    "twitter_alt": "Arial-Black (32pt, 120%) — compatibilidad estándar"
+  }
+}

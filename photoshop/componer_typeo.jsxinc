@@ -1,0 +1,81 @@
+// Discretionary breaks between Spanish syllables with intervening consonants.
+function cortesTypeo(word) {
+    var body = /^([¿¡"«“(]*)([a-záéíóúüñ]+)[.!?,;:…»”")]*$/i.exec(word);
+    if (!body) return [];
+    var letters = body[2].toLowerCase();
+    var vowels = [];
+    for (var i = 0; i < letters.length; i++) {
+        var letter = letters.charAt(i);
+        if (letter === 'u' && i > 0 && /[qg]/.test(letters.charAt(i-1)) &&
+                /[eéií]/.test(letters.charAt(i+1))) continue;
+        if (/[aeiouáéíóúü]/.test(letter) || (letter === 'y' && i === letters.length-1)) vowels.push(i);
+    }
+    var syllables = vowels.length ? 1 : 0;
+    var onset = /(?:ch|ll|rr|qu|gu|[bcdfgpt]r|[bcfgp]l|[b-df-hj-np-tv-zñ])$/;
+    var cuts = [];
+    for (var j = 1; j < vowels.length; j++) {
+        var left = vowels[j-1], right = vowels[j];
+        var cluster = letters.substring(left+1, right);
+        var a = letters.charAt(left), b = letters.charAt(right);
+        if (cluster === '' || cluster === 'h') {
+            if (a === b || /[íú]/.test(a+b) || (/[aeoáéó]/.test(a) && /[aeoáéó]/.test(b))) syllables++;
+            continue;
+        }
+        syllables++;
+        var tail = onset.exec(cluster);
+        if (!tail || /[xw]/.test(cluster)) continue;
+        var cut = right - tail[0].length;
+        if (cut >= 2 && letters.length - cut >= 2) cuts.push(cut + body[1].length);
+    }
+    return syllables >= 4 ? cuts : [];
+}
+
+function componerTypeo(text, width, measureWidth, allowHyphens, centered) {
+    var paragraphs = text.split('\r');
+    var composed = [];
+    for (var p = 0; p < paragraphs.length; p++) {
+        var words = paragraphs[p].match(/\S+/g);
+        if (!words) {
+            composed.push('');
+            continue;
+        }
+        var parts = [];
+        for (var w = 0; w < words.length; w++) {
+            var word = words[w];
+            var cuts = allowHyphens ? cortesTypeo(word) : [];
+            cuts.push(word.length);
+            var start = 0;
+            for (var c = 0; c < cuts.length; c++) {
+                parts.push({text:word.slice(start, cuts[c]), split:c < cuts.length - 1});
+                start = cuts[c];
+            }
+        }
+        var best = [];
+        best[parts.length] = {cost:0};
+        for (var i = parts.length - 1; i >= 0; i--) {
+            var line = '';
+            for (var j = i; j < parts.length; j++) {
+                if (j > i && !parts[j - 1].split) line += ' ';
+                line += parts[j].text;
+                var lineWidth = measureWidth(line);
+                if (lineWidth > width) break;
+                if (!best[j + 1]) continue;
+                var candidate = parts[j].split ? line + '-' : line;
+                if (parts[j].split) lineWidth = measureWidth(candidate);
+                if (lineWidth > width) continue;
+                var edge = centered && (i === 0 || j === parts.length - 1);
+                var target = edge ? .78 : .94;
+                var cost = 1 + Math.pow(target - lineWidth / width, 2) + best[j + 1].cost;
+                if (parts[j].split) cost += .9;
+                if (!best[i] || cost < best[i].cost) {
+                    best[i] = {cost:cost, line:candidate, next:j + 1};
+                }
+            }
+        }
+        if (!best[0]) return null;
+        for (var index = 0; index < parts.length; index = best[index].next) {
+            composed.push(best[index].line);
+        }
+    }
+    return composed.join('\r');
+}

@@ -1,0 +1,50 @@
+{
+  "serie": "Morino-san Just Won't Leave Me Be",
+  "titulo_es": "Morino-san no me deja en paz",
+  "config_tipografia": "config_morino_san.json",
+  "idioma_raw": "en",
+  "formato_capitulos": {
+    "regular": "Capítulo {num}: ... lánguido/a",
+    "ejemplo": "Capítulo 13: E.F lánguido"
+  },
+  "regla_mayusculas": "Escribir diálogos y pensamientos en formato oración, aunque la RAW en inglés esté en mayúsculas. El logo de la serie en portada va en mayúsculas ('MORINO-SAN NO ME DEJA EN PAZ').",
+  "reglas_globo_y_typeo": "Definir el contorno real de cada globo con precisión (preferir seed_globo; en globos cortados en el borde usar poligono_globo_manual siguiendo la curva exacta) para que el motor genere perfil_globo y moldee el texto en diamante conforme la forma y tamaño del globo. Usar pensamiento (cursiva) SOLO en globos de pensamiento con burbujitas (o o), nunca en globos de diálogo normal.",
+  "reglas_limpieza_y_sfx": {
+    "no_tocar_sfx": true,
+    "descripcion": "NO tocar, limpiar ni traducir ningún SFX (ni SFX flotantes ni SFX dentro de burbujas pequeñas como FWIP, FWSH, FWISH, BZZZ, FWOOSH, MM..., YANK, TUG, RAWR, RATTLE, SULK, SWSH); dejarlos tal cual están en la RAW.",
+    "limpiar_creditos": "Sí limpiar créditos de traducción en márgenes blancos (ej. 'TRANSLATED BY EC INNOVATIONS') como bloque de solo limpieza con texto_es=''.",
+    "limpiar_titulo_portada": "Quitar con GenFill el rótulo completo del capítulo en portada: número, subtítulo, relleno de la pastilla, borde y sombra. Delimitar el contorno exterior completo en la RAW con mask_edits/add_exact. Marcar como solo limpieza (role: editorial, translation vacía) con cleaning_override: genfill y genfill_confirmed: true tras revisar la máscara. Comprobar en la vista de limpieza que toda la pastilla esté seleccionada y que la máscara respete el dibujo de alrededor.",
+    "marcas_agua": "No aplicar limpiar_marcas_agua (incluir_marcas_agua=False)."
+  },
+  "personajes": {
+    "Morino-san (森野)": {
+      "nombre_completo": "Morino-san",
+      "como_llama_a_mejiro": "Mejiro-kun",
+      "notas_habla": "Chica de cabello negro corto con mechones blancos, actitud lánguida y apática pero cercana, directa e insistente con Mejiro-kun; siempre lo tutea ('tú')."
+    },
+    "Mejiro-kun (目白)": {
+      "nombre_completo": "Mejiro-kun",
+      "como_llama_a_morino": "Morino-san (cuando la nombra)",
+      "notas_habla": "Compañero de clase con gafas; tono algo seco, práctico o ligeramente exasperado pero comprensivo; siempre tutea a Morino-san ('tú')."
+    }
+  },
+  "terminos_fijos": {
+    "Morino-san Just Won't Leave Me Be": "MORINO-SAN NO ME DEJA EN PAZ",
+    "P.E.": "E.F",
+    "Languid": "lánguido / lánguida",
+    "Languid P.E.": "E.F lánguido",
+    "Mejiro-kun": "Mejiro-kun",
+    "Morino-san": "Morino-san",
+    "Shibayama": "Shibayama",
+    "Sick Day": "Día de reposo"
+  },
+  "mapa_emocion_a_tipo_globo": {
+    "normal": "Diálogos regulares de la RAW en formato oración (CCWildWordsInt-Roman, 44pt @1440px, 118%)",
+    "pensamiento": "Pensamientos internos SOLO en globos de pensamiento con burbujitas (o o), en formato oración (CCWildWordsInt-Italic, 44pt, 118%)",
+    "enfasis": "Énfasis / exclamaciones en negrita cursiva, en formato oración (CCWildWordsInt-BoldItalic, 46pt; también aplica a grito/grito_soft/impacto/sol)",
+    "titulo_portada": "Rótulo de capítulo de solo limpieza. Aplicar limpiar_titulo_portada.",
+    "titulo_logo": "Logo del título de la serie en portada TODO MAYÚSCULAS (JandaManateeSolid, 75pt @1440px, OuterGlow blanco 40px spread=6% range=50%, centrado)",
+    "puntos": "Globos/textos de solo puntos suspensivos '...' (LaffayetteComicPro, 44pt, 118%)",
+    "fuera_de_globo": "Solo si aparece texto hablado o narrativo fuera de globo en formato oración; NUNCA usar para SFX (los SFX no se tocan)"
+  }
+}
